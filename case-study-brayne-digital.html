@@ -23,8 +23,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link rel="stylesheet" href="styles.css?v=2.2.0"/>
+  <link rel="stylesheet" href="bumaga-case-study.css?v=1.0.0"/>
 </head>
-<body>
+<body class="bumaga-cs">
 
   <!-- Ambient Glow -->
   <div id="ambientGlow"></div>
@@ -65,9 +66,16 @@
         <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-secondary); font-weight:600;">Web Development &amp; Brand Systems</span>
       </div>
 
-      <div class="hero-rating-pill" style="margin-bottom:1.25rem;">
-        <span class="hero-stars">★★★★★</span>
-        <span>Case Study // 02</span>
+      <div class="bm-hero-stickers">
+        <div class="hero-rating-pill" style="margin-bottom:0;">
+          <span class="hero-stars">★★★★★</span>
+          <span>Case Study // 02</span>
+        </div>
+        <a href="https://braynedigital.com/" target="_blank" rel="noopener noreferrer" class="bm-sticker bm-sticker--yellow" style="text-decoration:none;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>braynedigital.com</span>
+        </a>
+        <span class="bm-sticker bm-sticker--cobalt">Agency Web · Live</span>
       </div>
 
       <h1 class="hero-title" style="max-width: 980px;">
@@ -97,6 +105,62 @@
       </div>
     </div>
   </header>
+
+  <!-- BUMAGA ZIG-ZAG DIVIDER & LIVE WEBSITE HOMEPAGE SHOWCASE -->
+  <div class="bm-zigzag-to-dark" aria-hidden="true"></div>
+  <section class="bm-live-band" aria-label="Live Website Homepage Preview">
+    <div class="case-study-container">
+      <div class="bm-live-header">
+        <div>
+          <span class="bm-sticker bm-sticker--pink"><i class="fa-solid fa-globe"></i> Live Website Capture</span>
+          <h2 class="bm-live-heading">Brayne Digital — Official Homepage</h2>
+        </div>
+        <a href="https://braynedigital.com/" target="_blank" rel="noopener noreferrer" class="bm-live-cta">
+          <span>Visit Live Website</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="bm-browser-frame">
+        <div class="bm-browser-bar">
+          <div class="bm-browser-dots" aria-hidden="true">
+            <span class="bm-dot bm-dot--red"></span>
+            <span class="bm-dot bm-dot--yellow"></span>
+            <span class="bm-dot bm-dot--green"></span>
+          </div>
+          <a href="https://braynedigital.com/" target="_blank" rel="noopener noreferrer" class="bm-browser-url">
+            <i class="fa-solid fa-lock"></i>
+            <span>https://braynedigital.com/</span>
+          </a>
+          <span class="bm-browser-live-pill">
+            <span class="bm-live-dot"></span>
+            <span>Live</span>
+          </span>
+        </div>
+        <div class="bm-browser-img-link" aria-label="Scrollable full-page preview of Brayne Digital homepage">
+          <img src="assets/brayne-digital-homepage-full.png" alt="Full-page homepage screenshot of Brayne Digital (braynedigital.com) from navigation to footer" class="bm-browser-img"/>
+        </div>
+        <div class="bm-browser-scroll-hint">
+          <span>↓ Scroll inside frame to view full homepage (navigation → footer)</span>
+          <span>1280 × 13400</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="bm-ticker" aria-hidden="true">
+    <div class="bm-ticker-track">
+      <span>★ BRAYNE DIGITAL</span>
+      <span>✦ LIVE AGENCY WEBSITE</span>
+      <span>★ WEB DEV &amp; BRAND DESIGN</span>
+      <span>✦ BRAYNEDIGITAL.COM</span>
+      <span>★ FULL-STACK DELIVERY</span>
+      <span>★ BRAYNE DIGITAL</span>
+      <span>✦ LIVE AGENCY WEBSITE</span>
+      <span>★ WEB DEV &amp; BRAND DESIGN</span>
+      <span>✦ BRAYNEDIGITAL.COM</span>
+      <span>★ FULL-STACK DELIVERY</span>
+    </div>
+  </div>
 
   <!-- CASE STUDY CONTENT BODY -->
   <main style="padding: 5rem 0 8rem; background: var(--canvas-pure);">

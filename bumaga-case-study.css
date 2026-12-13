@@ -1,0 +1,433 @@
+/* ==========================================================================
+   BUMAGA BRUTALIST-POP ZINE THEME — SCOPED FOR CASE STUDIES
+   Color palette derived from reference:
+   Tangerine #FF6B00 | Paper #F4F4F2 | Void Ink #141414
+   Pink #FF6EC7 | Lime #B6F023 | Cobalt #4D5BFF | Yellow #FFE600
+   ========================================================================== */
+
+body.bumaga-cs {
+  --bm-tangerine: #FF6B00;
+  --bm-paper: #F4F4F2;
+  --bm-surface: #FFFFFF;
+  --bm-ink: #141414;
+  --bm-pink: #FF6EC7;
+  --bm-lime: #B6F023;
+  --bm-cobalt: #4D5BFF;
+  --bm-yellow: #FFE600;
+
+  background-color: var(--bm-paper) !important;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+  color: var(--bm-ink);
+}
+
+/* Vibrant tangerine studio accent bar along top of viewport */
+body.bumaga-cs::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--bm-tangerine) 0%, var(--bm-pink) 25%, var(--bm-yellow) 50%, var(--bm-lime) 75%, var(--bm-cobalt) 100%);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Hero stage: paper grid + bold contrast */
+body.bumaga-cs .case-study-hero-stage {
+  background-color: var(--bm-paper) !important;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+  border-bottom: none !important;
+  padding-bottom: 3.5rem !important;
+}
+
+body.bumaga-cs .case-study-hero-stage .hero-title {
+  color: var(--bm-ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+}
+
+body.bumaga-cs .case-study-hero-stage .hero-title .serif-italic {
+  background: var(--bm-pink);
+  color: var(--bm-ink);
+  padding: 0.02em 0.28em 0.08em;
+  border: 2.5px solid var(--bm-ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--bm-ink);
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  margin: 0.08em 0.04em;
+}
+
+/* Tilted pop sticker pills */
+body.bumaga-cs .hero-rating-pill,
+body.bumaga-cs .bm-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bm-ink) !important;
+  background: var(--bm-lime) !important;
+  border: 2px solid var(--bm-ink) !important;
+  border-radius: 999px !important;
+  padding: 0.42rem 0.95rem !important;
+  box-shadow: 3px 3px 0 var(--bm-ink) !important;
+  transform: rotate(-1.8deg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.bumaga-cs .bm-sticker--pink { background: var(--bm-pink) !important; transform: rotate(1.6deg); }
+body.bumaga-cs .bm-sticker--yellow { background: var(--bm-yellow) !important; transform: rotate(-1.2deg); }
+body.bumaga-cs .bm-sticker--cobalt { background: var(--bm-cobalt) !important; color: #FFFFFF !important; transform: rotate(1.4deg); }
+body.bumaga-cs .bm-sticker--orange { background: var(--bm-tangerine) !important; color: #FFFFFF !important; transform: rotate(-1.6deg); }
+
+body.bumaga-cs .bm-sticker:hover {
+  transform: rotate(0deg) translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--bm-ink) !important;
+}
+
+body.bumaga-cs .bm-hero-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+/* Spec bento grid: hard neo-brutalist cards */
+body.bumaga-cs .case-study-spec-bento {
+  background: var(--bm-surface) !important;
+  border: 2.5px solid var(--bm-ink) !important;
+  border-radius: 20px !important;
+  box-shadow: 6px 6px 0 var(--bm-ink) !important;
+}
+
+body.bumaga-cs .case-study-spec-item {
+  border-color: rgba(20, 20, 20, 0.16) !important;
+}
+
+body.bumaga-cs .case-study-spec-title {
+  font-family: var(--font-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: rgba(20, 20, 20, 0.65) !important;
+}
+
+/* Repeating sawtooth zig-zag dividers */
+.bm-zigzag-to-dark {
+  width: 100%;
+  height: 22px;
+  display: block;
+  background-color: var(--bm-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpolygon points='0,22 18,0 36,22' fill='%23141414'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 36px 22px;
+}
+
+.bm-zigzag-to-light {
+  width: 100%;
+  height: 22px;
+  display: block;
+  background-color: var(--bm-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpolygon points='0,22 18,0 36,22' fill='%23F4F4F2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 36px 22px;
+}
+
+/* Dark pop band holding live website homepage screenshot */
+.bm-live-band {
+  background-color: var(--bm-ink);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding: 3.5rem 0 4rem;
+  color: #FFFFFF;
+}
+
+.bm-live-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.bm-live-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0.35rem 0 0;
+}
+
+.bm-live-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--bm-yellow);
+  color: var(--bm-ink) !important;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  padding: 0.78rem 1.35rem;
+  border: 2.5px solid #FFFFFF;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--bm-tangerine);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bm-live-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--bm-pink);
+}
+
+/* Browser showcase frame */
+.bm-browser-frame {
+  background: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--bm-tangerine);
+}
+
+.bm-browser-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bm-paper);
+  border-bottom: 2.5px solid var(--bm-ink);
+}
+
+.bm-browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bm-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bm-ink);
+}
+
+.bm-dot--red { background: var(--bm-pink); }
+.bm-dot--yellow { background: var(--bm-yellow); }
+.bm-dot--green { background: var(--bm-lime); }
+
+.bm-browser-url {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #FFFFFF;
+  color: var(--bm-ink) !important;
+  border: 2px solid var(--bm-ink);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bm-browser-url:hover {
+  background: var(--bm-yellow);
+}
+
+.bm-browser-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bm-lime);
+  color: var(--bm-ink);
+  border: 1.5px solid var(--bm-ink);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bm-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bm-ink);
+}
+
+.bm-browser-img-link {
+  display: block;
+  background: #141414;
+  max-height: 680px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bm-tangerine) #141414;
+}
+
+.bm-browser-img-link::-webkit-scrollbar {
+  width: 10px;
+}
+
+.bm-browser-img-link::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+.bm-browser-img-link::-webkit-scrollbar-thumb {
+  background: var(--bm-tangerine);
+  border-radius: 999px;
+  border: 2px solid #141414;
+}
+
+.bm-browser-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1.15rem;
+  background: #141414;
+  color: var(--bm-yellow);
+  border-top: 2px solid var(--bm-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bm-browser-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Main content area back to paper grid */
+body.bumaga-cs main {
+  background-color: var(--bm-paper) !important;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+}
+
+/* Diagonal ticker ribbon separating live band & body */
+.bm-ticker {
+  overflow: hidden;
+  background: var(--bm-yellow);
+  border-top: 2.5px solid var(--bm-ink);
+  border-bottom: 2.5px solid var(--bm-ink);
+  padding: 0.62rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bm-ink);
+}
+
+.bm-ticker-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: bmTickerScroll 24s linear infinite;
+}
+
+@keyframes bmTickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Folder-style metric cards */
+body.bumaga-cs .case-study-metric-card {
+  border: 2.5px solid var(--bm-ink) !important;
+  border-radius: 18px !important;
+  box-shadow: 5px 5px 0 var(--bm-ink) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+body.bumaga-cs .case-study-metric-card:nth-child(4n+1) { background: var(--bm-pink) !important; }
+body.bumaga-cs .case-study-metric-card:nth-child(4n+2) { background: var(--bm-lime) !important; }
+body.bumaga-cs .case-study-metric-card:nth-child(4n+3) { background: var(--bm-yellow) !important; }
+body.bumaga-cs .case-study-metric-card:nth-child(4n+4) { background: var(--bm-cobalt) !important; color: #FFFFFF !important; }
+
+body.bumaga-cs .case-study-metric-card:nth-child(-n+3) .case-study-metric-number,
+body.bumaga-cs .case-study-metric-card:nth-child(-n+3) .case-study-metric-label,
+body.bumaga-cs .case-study-metric-card:nth-child(-n+3) .case-study-metric-desc {
+  color: var(--bm-ink) !important;
+}
+
+body.bumaga-cs .case-study-metric-card:nth-child(4) .case-study-metric-number,
+body.bumaga-cs .case-study-metric-card:nth-child(4) .case-study-metric-label,
+body.bumaga-cs .case-study-metric-card:nth-child(4) .case-study-metric-desc {
+  color: #FFFFFF !important;
+}
+
+body.bumaga-cs .case-study-metric-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.6deg) !important;
+  box-shadow: 8px 8px 0 var(--bm-ink) !important;
+}
+
+/* Section cards & pagination */
+body.bumaga-cs .case-study-section-card {
+  background: var(--bm-surface) !important;
+  border: 2.5px solid var(--bm-ink) !important;
+  border-radius: 22px !important;
+  box-shadow: 6px 6px 0 var(--bm-ink) !important;
+}
+
+body.bumaga-cs .case-study-section-badge {
+  background: var(--bm-yellow) !important;
+  color: var(--bm-ink) !important;
+  border: 2px solid var(--bm-ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 2.5px 2.5px 0 var(--bm-ink) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+body.bumaga-cs .system-flow-card,
+body.bumaga-cs .case-study-page-card {
+  border: 2px solid var(--bm-ink) !important;
+  box-shadow: 4px 4px 0 var(--bm-ink) !important;
+  background: var(--bm-paper) !important;
+}
+
+body.bumaga-cs .case-study-page-card:hover {
+  background: var(--bm-lime) !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--bm-ink) !important;
+}
+
+@media (max-width: 720px) {
+  .bm-live-band { padding: 2.5rem 0 3rem; }
+  .bm-browser-url { flex-basis: 100%; order: 3; }
+  .bm-live-cta { width: 100%; justify-content: center; }
+}
