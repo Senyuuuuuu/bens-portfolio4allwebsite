@@ -1,10 +1,10 @@
 /**
  * BENYAMIN NAMTALASHVILI — DRAGGABLE BENTO CARDS & CAPABILITY PILLS
  * Powered by GSAP & GSAP Draggable
+ * - Preserves exact visual styling on hover & rest
+ * - Suppresses CSS transition/hover transform fighting during drag
  * - Free 2D dragging for Bento Grid cards on Desktop/Laptop (>= 992px)
- * - Safe tactile dragging for capability pills across all screens
- * - Mobile/Tablet: Cards are static to guarantee 100% butter-smooth native vertical scrolling
- * - Zero-lag, 60fps tracking with elastic spring-back physics to origin (0, 0)
+ * - Clean elastic spring-back to origin (0, 0)
  */
 
 (function () {
@@ -25,44 +25,59 @@
     killDraggables();
     gsap.registerPlugin(Draggable);
 
-    const isDesktop = window.innerWidth >= 992;
+    const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const isDesktop = hasFinePointer || window.innerWidth >= 992;
 
-    // 1. Draggable Inner Capability & Stack Pills (All devices, with scroll-safe thresholds)
+    // 1. Draggable Inner Capability & Stack Pills (Desktop; touch-safe on mobile)
     const pills = document.querySelectorAll('.bento-pill-item, .stack-mini-pill');
     pills.forEach(pill => {
+      if (!isDesktop) {
+        gsap.set(pill, { clearProps: 'transform,x,y,scale,zIndex' });
+        return;
+      }
+
       const pillDraggable = Draggable.create(pill, {
-        type: "x,y",
-        edgeResistance: 0.35,
+        type: 'x,y',
+        edgeResistance: 0.25,
         zIndexBoost: true,
-        dragClickables: false,
-        minimumMovement: 8,
+        dragClickables: true,
+        minimumMovement: 4,
         onPress: function () {
-          pill.classList.add('is-dragging');
           gsap.killTweensOf(pill);
+          pill.classList.add('is-dragging');
+        },
+        onDragStart: function () {
+          document.body.classList.add('is-dragging-active');
           gsap.to(pill, {
-            scale: 1.1,
-            boxShadow: "0 16px 36px rgba(255, 94, 0, 0.42)",
-            borderColor: "#FF5E00",
-            duration: 0.15,
-            ease: "power2.out"
+            scale: 1.08,
+            boxShadow: '0 16px 36px rgba(255, 94, 0, 0.36)',
+            borderColor: '#FF5E00',
+            duration: 0.14,
+            ease: 'power2.out',
+            overwrite: 'auto'
           });
+        },
+        onRelease: function () {
+          if (!this.isDragging) {
+            pill.classList.remove('is-dragging');
+          }
         },
         onDragEnd: function () {
           const self = this;
+          document.body.classList.remove('is-dragging-active');
           gsap.to(pill, {
             x: 0,
             y: 0,
             scale: 1,
-            boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
-            borderColor: "",
-            duration: 0.65,
-            ease: "elastic.out(1, 0.4)",
+            duration: 0.62,
+            ease: 'elastic.out(1, 0.42)',
+            overwrite: 'auto',
             onUpdate: function () {
               self.update();
             },
             onComplete: function () {
               pill.classList.remove('is-dragging');
-              gsap.set(pill, { clearProps: "scale,boxShadow,borderColor,zIndex" });
+              gsap.set(pill, { clearProps: 'x,y,scale,transform,boxShadow,borderColor,zIndex' });
               self.update();
             }
           });
@@ -73,43 +88,50 @@
     });
 
     // 2. Bento Grid Cards Dragging — Desktop/Laptop only (>= 992px)
-    // On mobile and tablet (< 992px), cards stay firmly seated in the layout
-    // so mobile vertical page scrolling remains completely unobstructed!
+    const bentoCards = document.querySelectorAll('.capabilities-bento-grid .bento-card');
     if (isDesktop) {
-      const bentoCards = document.querySelectorAll('.capabilities-bento-grid .bento-card');
       bentoCards.forEach(card => {
         const cardDraggable = Draggable.create(card, {
-          type: "x,y",
-          edgeResistance: 0.35,
+          type: 'x,y',
+          edgeResistance: 0.28,
           zIndexBoost: true,
           dragClickables: false,
-          minimumMovement: 10,
-          cancel: ".bento-pill-item, .stack-mini-pill, a, button, input, textarea, .bento-live-stage, .bento-author-avatar, .live-interactive, .figma-tag",
+          minimumMovement: 6,
+          cancel: '.bento-pill-item, .stack-mini-pill, a, button, input, textarea, .bento-live-stage, .bento-author-avatar, .live-interactive',
           onPress: function () {
-            card.classList.add('is-dragging');
             gsap.killTweensOf(card);
+            card.classList.add('is-dragging');
+          },
+          onDragStart: function () {
+            document.body.classList.add('is-dragging-active');
             gsap.to(card, {
-              scale: 1.02,
-              boxShadow: "0 28px 60px rgba(0, 40, 80, 0.18), 0 8px 24px rgba(255, 94, 0, 0.25)",
+              scale: 1.015,
               duration: 0.15,
-              ease: "power2.out"
+              ease: 'power2.out',
+              overwrite: 'auto'
             });
+          },
+          onRelease: function () {
+            if (!this.isDragging) {
+              card.classList.remove('is-dragging');
+            }
           },
           onDragEnd: function () {
             const self = this;
+            document.body.classList.remove('is-dragging-active');
             gsap.to(card, {
               x: 0,
               y: 0,
               scale: 1,
-              boxShadow: "0 12px 32px rgba(0, 40, 80, 0.06)",
-              duration: 0.7,
-              ease: "elastic.out(1, 0.45)",
+              duration: 0.68,
+              ease: 'elastic.out(1, 0.45)',
+              overwrite: 'auto',
               onUpdate: function () {
                 self.update();
               },
               onComplete: function () {
                 card.classList.remove('is-dragging');
-                gsap.set(card, { clearProps: "zIndex" });
+                gsap.set(card, { clearProps: 'x,y,scale,transform,zIndex' });
                 self.update();
               }
             });
@@ -119,14 +141,12 @@
         if (cardDraggable) draggableInstances.push(cardDraggable);
       });
     } else {
-      // Clear any remaining transform styles on mobile
-      document.querySelectorAll('.capabilities-bento-grid .bento-card').forEach(card => {
-        gsap.set(card, { clearProps: "transform,x,y,scale,zIndex" });
+      bentoCards.forEach(card => {
+        gsap.set(card, { clearProps: 'transform,x,y,scale,zIndex' });
       });
     }
   }
 
-  // Handle window resize dynamically
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);

@@ -1,8 +1,7 @@
 /**
  * BENYAMIN NAMTALASHVILI — APPLE FLUID INFINITE CAROUSEL ENGINE
- * Principles: Apple Fluid Interfaces (WWDC), Zero-Latency Momentum, Scroll Isolation
- * Features: Native aspect-ratio support, Infinite Wrap without modulo snapping,
- *           Native Vertical Page Scroll Passthrough, Incremental Step Tracking
+ * Smooth zero-jitter infinite marquee, lag-free drag capsule tracking,
+ * scroll-safe wheel/touch passthrough, and clean hover/drag state isolation.
  */
 
 (function () {
@@ -17,7 +16,7 @@
     const cards = Array.from(track.querySelectorAll('.featured-card'));
     if (cards.length === 0) return;
 
-    // Clone cards once to guarantee seamless infinite wrapping buffer
+    // Clone cards once for seamless infinite wrapping
     const cardCount = cards.length;
     for (let i = 0; i < cardCount; i++) {
       const clone = cards[i].cloneNode(true);
@@ -31,15 +30,28 @@
       const gap = parseFloat(window.getComputedStyle(track).gap) || 32;
       let setW = 0;
       for (let i = 0; i < cardCount; i++) {
-        setW += cards[i].offsetWidth + gap;
+        setW += cards[i].getBoundingClientRect().width + gap;
       }
-      singleSetWidth = setW;
+      if (setW > 0) {
+        singleSetWidth = setW;
+      }
     }
 
     calculateDimensions();
-    window.addEventListener('resize', calculateDimensions);
-    window.addEventListener('load', calculateDimensions);
-    setTimeout(calculateDimensions, 250);
+    window.addEventListener('resize', calculateDimensions, { passive: true });
+    window.addEventListener('load', calculateDimensions, { passive: true });
+
+    // Recalculate accurately as lazy images decode or card aspect dimensions settle
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => calculateDimensions());
+      ro.observe(track);
+      cards.forEach(c => ro.observe(c));
+    }
+    track.querySelectorAll('img').forEach(img => {
+      if (!img.complete) {
+        img.addEventListener('load', calculateDimensions, { once: true, passive: true });
+      }
+    });
 
     // =========================================================================
     // STATE & PHYSICS CONSTANTS
@@ -49,32 +61,22 @@
     let isDragging = false;
     let isPointerDown = false;
     let isTouchDrag = false;
+    let hasMovedDrag = false;
     let gestureIntent = null; // null | 'horizontal' | 'vertical'
     let pointerStartX = 0;
     let pointerStartY = 0;
     let lastPointerX = 0;
     let velocity = 0;
     let isHovered = false;
-    let isPageScrolling = false;
-    let scrollPauseTimer = null;
-    let autoGlideSpeed = -0.45; // Subtle auto-drift when idle
+    let isOverCarousel = false;
+    let autoGlideSpeed = -0.5;
 
-    // History buffer for velocity smoothing
     const historyLength = 5;
     const posHistory = [];
     const timeHistory = [];
 
-    // Pause auto-glide & 3D transforms while the page is being scrolled vertically
-    window.addEventListener('scroll', () => {
-      isPageScrolling = true;
-      clearTimeout(scrollPauseTimer);
-      scrollPauseTimer = setTimeout(() => {
-        isPageScrolling = false;
-      }, 120);
-    }, { passive: true });
-
     // =========================================================================
-    // CUSTOM CURSOR TRACKING (HOVER DRAG CAPSULE COMPONENT) - DESKTOP ONLY
+    // CUSTOM CURSOR TRACKING (HOVER DRAG CAPSULE) - DESKTOP ONLY
     // =========================================================================
     const CAPSULE_HTML = `
       <span class="capsule-chevron left">
@@ -99,29 +101,36 @@
     }
 
     const isTouchOnly = ('ontouchstart' in window && !window.matchMedia('(pointer: fine)').matches) || window.innerWidth < 992;
+    let lastClientX = -100;
+    let lastClientY = -100;
+
+    function updateCapsulePos(x, y) {
+      if (!activeBadge) return;
+      lastClientX = x;
+      lastClientY = y;
+      activeBadge.style.setProperty('--x', `${x}px`);
+      activeBadge.style.setProperty('--y', `${y}px`);
+    }
+
+    function hideCapsule() {
+      if (!activeBadge) return;
+      activeBadge.classList.remove('is-active', 'is-pressed');
+    }
 
     if (!isTouchOnly && activeBadge) {
-      let mouseX = -100;
-      let mouseY = -100;
-      let isOverCarousel = false;
-
       viewport.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'touch') return;
-        isHovered = true;
         isOverCarousel = true;
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        activeBadge.style.left = `${mouseX}px`;
-        activeBadge.style.top = `${mouseY}px`;
+        isHovered = true;
+        updateCapsulePos(e.clientX, e.clientY);
         activeBadge.classList.add('is-active');
       });
 
       window.addEventListener('pointermove', (e) => {
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
         if (!isOverCarousel && !isDragging) return;
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        activeBadge.style.left = `${mouseX}px`;
-        activeBadge.style.top = `${mouseY}px`;
+        updateCapsulePos(e.clientX, e.clientY);
       }, { passive: true });
 
       viewport.addEventListener('pointerleave', (e) => {
@@ -129,27 +138,31 @@
         isOverCarousel = false;
         if (!isDragging) {
           isHovered = false;
-          activeBadge.classList.remove('is-active', 'is-pressed');
+          hideCapsule();
         }
       });
 
-      viewport.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'touch') {
-          activeBadge.classList.add('is-pressed');
+      // Clear orphan drag capsule if the user scrolls the viewport away from the carousel
+      window.addEventListener('scroll', () => {
+        if (isDragging || !isOverCarousel) return;
+        if (lastClientX >= 0 && lastClientY >= 0) {
+          const rect = viewport.getBoundingClientRect();
+          const stillInside =
+            lastClientX >= rect.left &&
+            lastClientX <= rect.right &&
+            lastClientY >= rect.top &&
+            lastClientY <= rect.bottom;
+          if (!stillInside) {
+            isOverCarousel = false;
+            isHovered = false;
+            hideCapsule();
+          }
         }
-      });
-
-      window.addEventListener('pointerup', () => {
-        activeBadge.classList.remove('is-pressed');
-        if (!isOverCarousel) {
-          isHovered = false;
-          activeBadge.classList.remove('is-active');
-        }
-      });
+      }, { passive: true });
     }
 
     // =========================================================================
-    // ROCK-SOLID POINTER & TOUCH GESTURE ENGINE (INCREMENTAL STEP TRACKING)
+    // POINTER & TOUCH GESTURE ENGINE
     // =========================================================================
     let touchPauseTimer = null;
     let pointerCaptured = false;
@@ -160,6 +173,7 @@
 
       isPointerDown = true;
       isDragging = false;
+      hasMovedDrag = false;
       gestureIntent = null;
       isTouchDrag = (e.pointerType === 'touch' || e.pointerType === 'pen');
 
@@ -174,10 +188,15 @@
       timeHistory.length = 0;
       posHistory.push(e.clientX);
       timeHistory.push(performance.now());
+
+      if (!isTouchOnly && activeBadge && e.pointerType !== 'touch') {
+        updateCapsulePos(e.clientX, e.clientY);
+        activeBadge.classList.add('is-pressed');
+      }
     });
 
-    viewport.addEventListener('pointermove', (e) => {
-      if (!isPointerDown) return;
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDown || (activePointerId !== null && e.pointerId !== activePointerId)) return;
 
       const currentClientX = e.clientX;
       const currentClientY = e.clientY;
@@ -185,26 +204,26 @@
       const deltaX = currentClientX - pointerStartX;
       const deltaY = currentClientY - pointerStartY;
 
-      // 1. Determine gesture intent if not decided yet
       if (gestureIntent === null) {
         const absX = Math.abs(deltaX);
         const absY = Math.abs(deltaY);
-
-        // Filter tiny tremors
-        if (absX < 6 && absY < 6) return;
+        if (absX < 5 && absY < 5) return;
 
         if (isTouchDrag && absY >= absX) {
-          // Vertical swipe: let browser scroll webpage natively!
           gestureIntent = 'vertical';
           isPointerDown = false;
           isDragging = false;
           return;
-        } else if (absX > 6 && (absX >= absY || !isTouchDrag)) {
-          // Horizontal drag confirmed
+        }
+
+        if (absX > 5 && (absX >= absY || !isTouchDrag)) {
           gestureIntent = 'horizontal';
           isDragging = true;
+          hasMovedDrag = true;
           isHovered = true;
           lastPointerX = currentClientX;
+          viewport.classList.add('is-dragging');
+          document.body.classList.add('is-dragging-active');
           try {
             viewport.setPointerCapture(e.pointerId);
             pointerCaptured = true;
@@ -216,12 +235,11 @@
 
       if (gestureIntent !== 'horizontal' || !isDragging) return;
 
-      // 2. Incremental step tracking — eliminates 100% of infinite wrap snaps!
       const stepX = currentClientX - lastPointerX;
       lastPointerX = currentClientX;
 
       targetX += stepX;
-      currentX += stepX; // 1:1 direct finger/cursor lock
+      currentX += stepX;
 
       posHistory.push(currentClientX);
       timeHistory.push(now);
@@ -229,15 +247,27 @@
         posHistory.shift();
         timeHistory.shift();
       }
-    });
+    }, { passive: true });
 
     function endDrag(e) {
-      if (!isPointerDown && !isDragging) return;
+      if (!isTouchOnly && activeBadge) {
+        activeBadge.classList.remove('is-pressed');
+      }
+
+      if (!isPointerDown && !isDragging) {
+        if (!isOverCarousel && !isTouchOnly) {
+          isHovered = false;
+          hideCapsule();
+        }
+        return;
+      }
 
       const wasActiveDrag = isDragging;
       isPointerDown = false;
       isDragging = false;
       gestureIntent = null;
+      viewport.classList.remove('is-dragging');
+      document.body.classList.remove('is-dragging-active');
 
       if (pointerCaptured && activePointerId !== null) {
         try {
@@ -248,69 +278,72 @@
       activePointerId = null;
 
       if (wasActiveDrag) {
-        // Momentum release velocity
         if (posHistory.length >= 2) {
           const firstPos = posHistory[0];
           const lastPos = posHistory[posHistory.length - 1];
           const firstTime = timeHistory[0];
           const lastTime = timeHistory[timeHistory.length - 1];
           const dt = Math.max(16, lastTime - firstTime);
-          velocity = (lastPos - firstPos) / dt; // px/ms
+          velocity = (lastPos - firstPos) / dt;
         } else {
           velocity = 0;
         }
 
-        // Fling momentum throw
         if (Math.abs(velocity) > 0.08) {
-          const flingThrow = Math.max(-1200, Math.min(1200, velocity * 420));
+          const flingThrow = Math.max(-1100, Math.min(1100, velocity * 380));
           targetX += flingThrow;
         }
 
-        // Pause auto-glide briefly so user can examine target card
         isHovered = true;
         clearTimeout(touchPauseTimer);
         touchPauseTimer = setTimeout(() => {
-          isHovered = false;
-        }, 3000);
+          if (!isOverCarousel) {
+            isHovered = false;
+          }
+        }, isTouchDrag ? 2200 : 1200);
+
+        setTimeout(() => {
+          hasMovedDrag = false;
+        }, 60);
+      }
+
+      if (!isOverCarousel && !isTouchOnly) {
+        hideCapsule();
       }
     }
 
-    viewport.addEventListener('pointerup', endDrag);
-    viewport.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     // =========================================================================
-    // SAFE WHEEL & TRACKPAD LISTENER — NEVER BLOCKS VERTICAL PAGE SCROLL
+    // SAFE WHEEL & TRACKPAD PAN — NEVER BLOCKS VERTICAL PAGE SCROLL
     // =========================================================================
     viewport.addEventListener('wheel', (e) => {
       const isShift = e.shiftKey;
-      const isDominantHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.8 && Math.abs(e.deltaX) > 12;
+      const isDominantHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.15 && Math.abs(e.deltaX) > 4;
 
       if (isShift || isDominantHorizontal) {
-        const delta = isShift ? e.deltaY : e.deltaX;
+        const delta = isShift ? (e.deltaY || e.deltaX) : e.deltaX;
         e.preventDefault();
-        targetX -= delta * 1.05;
+        targetX -= delta * 1.1;
         isHovered = true;
         clearTimeout(touchPauseTimer);
         touchPauseTimer = setTimeout(() => {
-          isHovered = false;
-        }, 1800);
+          if (!isOverCarousel) isHovered = false;
+        }, 1400);
       }
-      // On vertical scroll: DO NOT touch e.preventDefault(), let page scroll natively!
     }, { passive: false });
 
-    // Prevent dragging from firing unintended link/button clicks
+    // Prevent dragging from triggering accidental clicks
     track.addEventListener('click', (e) => {
-      if (Math.abs(velocity) > 0.08 || posHistory.length > 2) {
-        const totalTravel = Math.abs(posHistory[posHistory.length - 1] - posHistory[0]);
-        if (totalTravel > 8) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
+      if (hasMovedDrag) {
+        e.preventDefault();
+        e.stopPropagation();
       }
     }, true);
 
     // =========================================================================
-    // 60FPS FLUID TICKER WITH INFINITE MODULO & SCROLL HARMONY
+    // 60FPS HARDWARE-COMPOSITED LOOP (ZERO 3D/2D FLIPPING ON SCROLL)
     // =========================================================================
     let lastFrameTime = performance.now();
     let isCarouselVisible = false;
@@ -320,16 +353,13 @@
       const dt = Math.min(32, now - lastFrameTime);
       lastFrameTime = now;
 
-      // Auto-glide drift when idle AND page is not being actively scrolled
-      if (!isDragging && !isHovered && !isPageScrolling) {
+      if (!isDragging && !isHovered) {
         targetX += autoGlideSpeed * (dt / 16.67);
       }
 
-      // Smooth Lerp Interpolation
-      const lerpFactor = isDragging ? 0.35 : 0.085;
+      const lerpFactor = isDragging ? 0.42 : 0.1;
       currentX += (targetX - currentX) * lerpFactor;
 
-      // Infinite Wrap Modulo (Seamless buffer wrap)
       if (singleSetWidth > 0) {
         while (currentX <= -singleSetWidth) {
           currentX += singleSetWidth;
@@ -341,19 +371,7 @@
         }
       }
 
-      // Transform update — simple 2D during page scroll to prevent compositor lag
-      if (isPageScrolling) {
-        track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
-      } else {
-        const frameSpeed = (targetX - currentX);
-        const isHighVelocity = isDragging || Math.abs(frameSpeed) > 1.2;
-        if (isHighVelocity) {
-          const tiltAngle = Math.max(-2, Math.min(2, frameSpeed * 0.03));
-          track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0) perspective(1200px) rotateY(${tiltAngle.toFixed(2)}deg)`;
-        } else {
-          track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
-        }
-      }
+      track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
 
       if (isCarouselVisible) {
         carouselRafId = requestAnimationFrame(renderLoop);
@@ -367,6 +385,7 @@
         entries.forEach(entry => {
           isCarouselVisible = entry.isIntersecting;
           if (isCarouselVisible) {
+            calculateDimensions();
             lastFrameTime = performance.now();
             if (!carouselRafId) carouselRafId = requestAnimationFrame(renderLoop);
           } else {
@@ -376,7 +395,7 @@
             }
           }
         });
-      }, { threshold: 0.05 });
+      }, { threshold: 0.02 });
 
       carouselObserver.observe(viewport);
     } else {

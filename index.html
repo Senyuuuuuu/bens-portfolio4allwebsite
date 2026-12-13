@@ -224,45 +224,6 @@
           <span class="resume-text">View Full Resume</span>
           <i class="fa-solid fa-arrow-up-right-from-square resume-btn-icon"></i>
         </a>
-        <!-- Interactive Burst Modeling Portfolio Button (Gateway to 9:16 Fashion & Portrait Gallery) -->
-        <div class="modeling-burst-wrapper" id="modelingBurstWrapper">
-          <!-- Pop-Out Icon: Black Sunglasses (Top-Left) -->
-          <svg class="pop-out-icon pop-icon-sunglasses" width="30" height="30" viewBox="0 0 32 32" fill="#111111" aria-hidden="true">
-            <path d="M3.2 10.8C6.5 10 10.8 10.2 14.5 11.5c.7.2 1.3.4 2 .4s1.3-.2 2-.4c3.7-1.3 8-1.5 11.3-.7.9.2 1.5 1 1.4 2l-1.2 6.5c-.5 2.5-2.6 4.3-5.2 4.3-2.8 0-5.2-2-5.7-4.8-.2-1-.8-1.8-1.8-1.8s-1.6.8-1.8 1.8c-.5 2.8-2.9 4.8-5.7 4.8-2.6 0-4.7-1.8-5.2-4.3L1.8 12.8c-.1-1 .5-1.8 1.4-2z"/>
-          </svg>
-
-          <!-- Pop-Out Icon: Black Glasses (Top-Right) -->
-          <svg class="pop-out-icon pop-icon-glasses" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="16" r="6"/>
-            <circle cx="23" cy="16" r="6"/>
-            <path d="M15 15.5c1-1 3-1 4 0"/>
-            <path d="M3 15.5l2 0.5"/>
-            <path d="M29 15.5l-2 0.5"/>
-          </svg>
-
-          <!-- Pop-Out Icon: Solid Orange Star (Bottom-Left) -->
-          <svg class="pop-out-icon pop-icon-star" width="24" height="24" viewBox="0 0 24 24" fill="#FF4500" aria-hidden="true">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-          </svg>
-
-          <!-- Pop-Out Icon: Solid Orange Camera (Bottom-Right) -->
-          <svg class="pop-out-icon pop-icon-camera" width="24" height="24" viewBox="0 0 24 24" fill="#FF4500" aria-hidden="true">
-            <path d="M4 7h3.17L8.85 4.74A2 2 0 0 1 10.5 4h3a2 2 0 0 1 1.65.74L16.83 7H20a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3zm8 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-          </svg>
-
-          <!-- Main Pill Button -->
-          <a href="https://bensmodelingportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" class="modeling-burst-btn" id="modelingBurstBtn" aria-label="Open 9:16 Modeling Portfolio Gallery">
-            <svg class="btn-camera-icon" width="18" height="18" viewBox="0 0 24 24" fill="#FF4500" aria-hidden="true">
-              <path d="M4 7h3.17L8.85 4.74A2 2 0 0 1 10.5 4h3a2 2 0 0 1 1.65.74L16.83 7H20a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3zm8 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-            </svg>
-            <span class="btn-text">Modeling Portfolio</span>
-            <svg class="btn-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-          </a>
-        </div>
       </div>
 
     </div>
@@ -289,9 +250,9 @@
 
           <!-- Video Canvas with Rounded Corners inside Apple Frame -->
           <div class="prototype-canvas-visual">
-            <video id="heroVideoPlayer" class="hero-stage-video" poster="assets/graphico-web-engine.jpg" loop muted playsinline controls preload="none">
-              <source data-src="FIVER AD FINAL.mp4" type="video/mp4"/>
-              <source data-src="assets/fiverr-ad-final.mp4" type="video/mp4"/>
+            <video id="heroVideoPlayer" class="hero-stage-video" loop muted playsinline controls preload="metadata">
+              <source src="FIVER AD FINAL.mp4" data-src="FIVER AD FINAL.mp4" type="video/mp4"/>
+              <source src="assets/fiverr-ad-final.mp4" data-src="assets/fiverr-ad-final.mp4" type="video/mp4"/>
               Your browser does not support HTML5 video.
             </video>
             <button class="video-audio-toggle-btn" id="videoSoundBtn" title="Toggle Video Audio" aria-label="Toggle Sound">
@@ -326,7 +287,7 @@
 
           <!-- Brand 03: Brayne Jewelry -->
           <div class="project-logo-card brand-real-card" style="--brand-accent:#F59E0B; --brand-glow:rgba(245,158,11,0.28);" title="Brayne Jewelry">
-            <img src="assets/brand-brayne-jewelry.png" alt="Brayne Jewelry" class="brand-real-logo" loading="lazy" decoding="async"/>
+            <img src="assets/brand-brayne-jewelry.png?v=3" alt="Brayne Jewelry" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
           <!-- Brand 04: Global Gems PH -->
@@ -359,9 +320,19 @@
             <img src="assets/brand-codeware.png" alt="Codeware" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
-          <!-- Brand 10: Tugon Service -->
-          <div class="project-logo-card brand-real-card" style="--brand-accent:#0284C7; --brand-glow:rgba(2,132,199,0.28);" title="Tugon Service">
-            <img src="assets/brand-tugon-service.svg" alt="Tugon Service" class="brand-real-logo logo-scale-xl" loading="lazy" decoding="async"/>
+          <!-- Brand 10: Estilo Salon -->
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#D97706; --brand-glow:rgba(217,119,6,0.28);" title="Estilo Salon">
+            <img src="assets/brand-estilo-salon.png" alt="Estilo Salon" class="brand-real-logo" loading="lazy" decoding="async"/>
+          </div>
+
+          <!-- Brand 11: Crystal White Claw -->
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#111827; --brand-glow:rgba(17,24,39,0.25);" title="Crystal White Claw">
+            <img src="assets/brand-crystal-white-claw.png" alt="Crystal White Claw" class="brand-real-logo logo-scale-xl" loading="lazy" decoding="async"/>
+          </div>
+
+          <!-- Brand 12: R. Riveter -->
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#374151; --brand-glow:rgba(55,65,81,0.25);" title="R. Riveter">
+            <img src="assets/brand-r-riveter.png" alt="R. Riveter" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
           <!-- DUPLICATE SET FOR SEAMLESS 100% INFINITE MARQUEE LOOP -->
@@ -374,7 +345,7 @@
           </div>
 
           <div class="project-logo-card brand-real-card" style="--brand-accent:#F59E0B; --brand-glow:rgba(245,158,11,0.28);" title="Brayne Jewelry">
-            <img src="assets/brand-brayne-jewelry.png" alt="Brayne Jewelry" class="brand-real-logo" loading="lazy" decoding="async"/>
+            <img src="assets/brand-brayne-jewelry.png?v=3" alt="Brayne Jewelry" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
           <div class="project-logo-card brand-real-card" style="--brand-accent:#D97706; --brand-glow:rgba(217,119,6,0.28);" title="Global Gems PH">
@@ -401,8 +372,16 @@
             <img src="assets/brand-codeware.png" alt="Codeware" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
-          <div class="project-logo-card brand-real-card" style="--brand-accent:#0284C7; --brand-glow:rgba(2,132,199,0.28);" title="Tugon Service">
-            <img src="assets/brand-tugon-service.svg" alt="Tugon Service" class="brand-real-logo logo-scale-xl" loading="lazy" decoding="async"/>
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#D97706; --brand-glow:rgba(217,119,6,0.28);" title="Estilo Salon">
+            <img src="assets/brand-estilo-salon.png" alt="Estilo Salon" class="brand-real-logo" loading="lazy" decoding="async"/>
+          </div>
+
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#111827; --brand-glow:rgba(17,24,39,0.25);" title="Crystal White Claw">
+            <img src="assets/brand-crystal-white-claw.png" alt="Crystal White Claw" class="brand-real-logo logo-scale-xl" loading="lazy" decoding="async"/>
+          </div>
+
+          <div class="project-logo-card brand-real-card" style="--brand-accent:#374151; --brand-glow:rgba(55,65,81,0.25);" title="R. Riveter">
+            <img src="assets/brand-r-riveter.png" alt="R. Riveter" class="brand-real-logo" loading="lazy" decoding="async"/>
           </div>
 
         </div>
@@ -949,7 +928,7 @@
             That reaction is the whole job. <strong>Dedicated engineering</strong> doing brand identity, custom code, and autonomous AI automations for startups and creators that refuse to look ordinary. No templates, ever.
           </p>
           <div class="bento-statement-footer">
-            <span class="bento-meta-tag">BENYAMIN NAMTALASHVILI, SINCE 2024</span>
+            <span class="bento-meta-tag">BENYAMIN NAMTALASHVILI, SINCE 2023</span>
             <span class="bento-status-tag"><span class="bento-green-dot">●</span> AVAILABLE FOR PROJECTS</span>
           </div>
         </div>
@@ -1123,7 +1102,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Benyamin did an incredible job with both our in-store posters and our new website. He captured the modern aesthetic of our salon perfectly, making it simple for our clients to explore our services online. Having someone who can handle both print marketing and web design under one roof made the entire process seamless."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">ES</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-estilo-salon.png" alt="Estilo Salon Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">Estilo Salon</span>
                 <span class="testi-role">Modern Salon · Web &amp; Print Marketing</span>
@@ -1163,7 +1144,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Benyamin did an incredible job with both our in-store posters and our new website. He captured the modern aesthetic of our salon perfectly, making it simple for our clients to explore our services online. Having someone who can handle both print marketing and web design under one roof made the entire process seamless."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">ES</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-estilo-salon.png" alt="Estilo Salon Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">Estilo Salon</span>
                 <span class="testi-role">Modern Salon · Web &amp; Print Marketing</span>
@@ -1205,16 +1188,31 @@
             </div>
           </article>
 
-          <article class="testi-card testi-card--accent">
+          <article class="testi-card">
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="testi-quote">"The UI/UX work Benyamin delivered for the Tugon app exceeded our expectations. Designing an on-demand local service platform comes with a lot of complex user flows, but he broke down the booking, search, and checkout steps into an intuitive, clean interface. The wireframes and UI components were sharp and easy for our development team to follow."</p>
+            <p class="testi-quote">"Benyamin was dependable, fast, and extremely consistent with our brand guidelines. The promotional banners and Instagram ad creatives he produced helped elevate our visual presence and drove clear engagement to our e-commerce store. He communicated clearly and met every single deadline ahead of schedule."</p>
             <div class="testi-footer">
               <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
-                <img src="assets/brand-tugon-service.png" alt="Tugon App Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+                <img src="assets/brand-the-aviator-store.png" alt="The Aviator Store Logo" class="testi-avatar-img" loading="lazy" decoding="async">
               </div>
               <div class="testi-author">
-                <span class="testi-name">Tugon App</span>
-                <span class="testi-role">On-Demand Local Services Platform</span>
+                <span class="testi-name">The Aviator Store</span>
+                <span class="testi-role">Aviation Apparel &amp; E-Commerce</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card testi-card--featured">
+            <div class="testi-badge">Top Review</div>
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-quote">"Working with Ben was a seamless experience. His ability to merge creativity with functionality resulted in designs that not only looked stunning but also drove meaningful engagement. Highly recommended!"</p>
+            <div class="testi-footer">
+              <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
+                <img src="assets/brayne-digital-logo-review.png" alt="Brayne Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
+              <div class="testi-author">
+                <span class="testi-name">Brayne Digital</span>
+                <span class="testi-role">Product &amp; Creative Agency</span>
               </div>
             </div>
           </article>
@@ -1249,16 +1247,31 @@
             </div>
           </article>
 
-          <article class="testi-card testi-card--accent">
+          <article class="testi-card">
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="testi-quote">"The UI/UX work Benyamin delivered for the Tugon app exceeded our expectations. Designing an on-demand local service platform comes with a lot of complex user flows, but he broke down the booking, search, and checkout steps into an intuitive, clean interface. The wireframes and UI components were sharp and easy for our development team to follow."</p>
+            <p class="testi-quote">"Benyamin was dependable, fast, and extremely consistent with our brand guidelines. The promotional banners and Instagram ad creatives he produced helped elevate our visual presence and drove clear engagement to our e-commerce store. He communicated clearly and met every single deadline ahead of schedule."</p>
             <div class="testi-footer">
               <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
-                <img src="assets/brand-tugon-service.png" alt="Tugon App Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+                <img src="assets/brand-the-aviator-store.png" alt="The Aviator Store Logo" class="testi-avatar-img" loading="lazy" decoding="async">
               </div>
               <div class="testi-author">
-                <span class="testi-name">Tugon App</span>
-                <span class="testi-role">On-Demand Local Services Platform</span>
+                <span class="testi-name">The Aviator Store</span>
+                <span class="testi-role">Aviation Apparel &amp; E-Commerce</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card testi-card--featured">
+            <div class="testi-badge">Top Review</div>
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-quote">"Working with Ben was a seamless experience. His ability to merge creativity with functionality resulted in designs that not only looked stunning but also drove meaningful engagement. Highly recommended!"</p>
+            <div class="testi-footer">
+              <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
+                <img src="assets/brayne-digital-logo-review.png" alt="Brayne Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
+              <div class="testi-author">
+                <span class="testi-name">Brayne Digital</span>
+                <span class="testi-role">Product &amp; Creative Agency</span>
               </div>
             </div>
           </article>
@@ -1289,7 +1302,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Benyamin’s combination of Photoshop precision and generative AI tools saved us weeks of production time. He created realistic bag mockups that captured the exact textures, hardware, and stitching of our physical products. The output looked like high-end studio photography."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">RR</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-r-riveter.png" alt="R. Riveter Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">R. Riveter</span>
                 <span class="testi-role">American Heritage Handbags &amp; 3D Mockups</span>
@@ -1301,7 +1316,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Working with Benyamin was instrumental in bringing the Crystal White Claw brand to life. He handled everything from our logo design to hyper-realistic product mockups and our launch Instagram feed. The visual identity he built gave our brand instant credibility and a cohesive look across all channels."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">CW</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-crystal-white-claw.png" alt="Crystal White Claw Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">Crystal White Claw</span>
                 <span class="testi-role">Luxury Brand Identity &amp; 3D Design</span>
@@ -1314,10 +1331,10 @@
             <p class="testi-quote">"During his time working with us on the Qonek app, Benyamin proved to be a versatile asset across both design and front-end implementation. He delivered clean UI layouts and backed them up with solid, responsive front-end code, ensuring the user experience was fast and engaging."</p>
             <div class="testi-footer">
               <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
-                <img src="assets/brand-brayne-digital.png" alt="Bryance Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+                <img src="assets/brayne-digital-logo-review.png" alt="Brayne Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
               </div>
               <div class="testi-author">
-                <span class="testi-name">Bryance Digital</span>
+                <span class="testi-name">Brayne Digital</span>
                 <span class="testi-role">Qonek App · UI/UX &amp; Frontend</span>
               </div>
             </div>
@@ -1329,7 +1346,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Benyamin’s combination of Photoshop precision and generative AI tools saved us weeks of production time. He created realistic bag mockups that captured the exact textures, hardware, and stitching of our physical products. The output looked like high-end studio photography."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">RR</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-r-riveter.png" alt="R. Riveter Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">R. Riveter</span>
                 <span class="testi-role">American Heritage Handbags &amp; 3D Mockups</span>
@@ -1341,7 +1360,9 @@
             <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p class="testi-quote">"Working with Benyamin was instrumental in bringing the Crystal White Claw brand to life. He handled everything from our logo design to hyper-realistic product mockups and our launch Instagram feed. The visual identity he built gave our brand instant credibility and a cohesive look across all channels."</p>
             <div class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">CW</div>
+              <div class="testi-avatar testi-avatar--has-img testi-avatar--light" aria-hidden="true">
+                <img src="assets/brand-crystal-white-claw.png" alt="Crystal White Claw Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+              </div>
               <div class="testi-author">
                 <span class="testi-name">Crystal White Claw</span>
                 <span class="testi-role">Luxury Brand Identity &amp; 3D Design</span>
@@ -1354,10 +1375,10 @@
             <p class="testi-quote">"During his time working with us on the Qonek app, Benyamin proved to be a versatile asset across both design and front-end implementation. He delivered clean UI layouts and backed them up with solid, responsive front-end code, ensuring the user experience was fast and engaging."</p>
             <div class="testi-footer">
               <div class="testi-avatar testi-avatar--has-img" aria-hidden="true">
-                <img src="assets/brand-brayne-digital.png" alt="Bryance Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
+                <img src="assets/brayne-digital-logo-review.png" alt="Brayne Digital Logo" class="testi-avatar-img" loading="lazy" decoding="async">
               </div>
               <div class="testi-author">
-                <span class="testi-name">Bryance Digital</span>
+                <span class="testi-name">Brayne Digital</span>
                 <span class="testi-role">Qonek App · UI/UX &amp; Frontend</span>
               </div>
             </div>
@@ -1513,7 +1534,7 @@
           </button>
           <div class="faq-answer" role="region">
             <span class="faq-answer-label">ANSWER</span>
-            <p>Hit the <strong>Get in Touch</strong> button or reach out via email at <a href="mailto:benyaminnamtalashvili726@gmail.com" class="faq-inline-link">benyaminnamtalashvili726@gmail.com</a>. Drop a short description of what you need and your ideal timeline. I respond within 24 hours and we go from there — no lengthy forms, no sales funnel.</p>
+            <p>Hit the <strong>Get in Touch</strong> button or reach out via email at <a href="mailto:bherreranamtalashvili@gmail.com" class="faq-inline-link">bherreranamtalashvili@gmail.com</a>. Drop a short description of what you need and your ideal timeline. I respond within 24 hours and we go from there — no lengthy forms, no sales funnel.</p>
           </div>
         </div>
       </div>
@@ -1563,8 +1584,8 @@
         <div class="footer-left-col">
           <div class="footer-eyebrow">HAVE AN IDEA WORTH BUILDING?</div>
           
-          <a href="mailto:benyaminnamtalashvili726@gmail.com" class="footer-giant-email">
-            <span>benyaminnamtalashvili726@gmail.com</span>
+          <a href="mailto:bherreranamtalashvili@gmail.com" class="footer-giant-email">
+            <span>bherreranamtalashvili@gmail.com</span>
             <span class="footer-email-arrow">↗</span>
           </a>
 
@@ -1595,8 +1616,8 @@
               <li><a href="https://github.com/Senyuuuuuu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-              <li><a href="mailto:benyaminnamtalashvili726@gmail.com">Email</a></li>
-              <li><a href="https://wa.me/639454836568" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href="mailto:bherreranamtalashvili@gmail.com">Email</a></li>
+              <li><a href="https://wa.me/639453270376" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             </ul>
           </div>
         </div>

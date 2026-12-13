@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
               </div>
               <div class="mobile-nav-link-badge">
-                <span class="mobile-nav-tag">9 Projects</span>
+                <span class="mobile-nav-tag">6 Projects</span>
                 <i class="fa-solid fa-chevron-right mobile-nav-arrow"></i>
               </div>
             </a>
@@ -279,20 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </a>
           </li>
-          <li>
-            <a href="https://bensmodelingportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link-item mobile-nav-modeling-pill">
-              <div class="mobile-nav-link-left">
-                <span class="mobile-nav-link-icon" style="background:rgba(255,107,0,0.15); color:var(--apple-blue);"><i class="fa-solid fa-camera"></i></span>
-                <div class="mobile-nav-link-text">
-                  <span class="mobile-nav-link-title">Modeling Portfolio</span>
-                  <span class="mobile-nav-link-sub">High-Fashion &amp; Lookbook Visuals</span>
-                </div>
-              </div>
-              <div class="mobile-nav-link-badge">
-                <span class="mobile-nav-tag" style="background:rgba(255,107,0,0.12); color:var(--apple-blue);">Visuals ↗</span>
-              </div>
-            </a>
-          </li>
         </ul>
 
         <!-- Bottom CTA & Quick Action Dock -->
@@ -302,15 +288,15 @@ document.addEventListener('DOMContentLoaded', () => {
           </a>
 
           <div class="mobile-nav-dock">
-            <a href="mailto:benyaminnamtalashvili726@gmail.com" class="mobile-dock-btn" title="Send Email">
+            <a href="mailto:bherreranamtalashvili@gmail.com" class="mobile-dock-btn" title="Send Email">
               <i class="fa-solid fa-envelope" style="color:var(--apple-blue);"></i>
               <span>Email</span>
             </a>
-            <a href="https://wa.me/639454836568" target="_blank" rel="noopener noreferrer" class="mobile-dock-btn" title="WhatsApp Message">
+            <a href="https://wa.me/639453270376" target="_blank" rel="noopener noreferrer" class="mobile-dock-btn" title="WhatsApp Message">
               <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
               <span>WhatsApp</span>
             </a>
-            <a href="tel:+639454836568" class="mobile-dock-btn" title="Direct Phone Call">
+            <a href="tel:+639453270376" class="mobile-dock-btn" title="Direct Phone Call">
               <i class="fa-solid fa-phone" style="color:var(--apple-blue);"></i>
               <span>Call</span>
             </a>
@@ -485,6 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('pointerenter', (e) => {
+      if (!e.target || typeof e.target.closest !== 'function') return;
       const a = e.target.closest('a');
       if (a && a.href && a.origin === window.location.origin && !a.href.includes('#')) {
         prefetchUrl(a.href);
@@ -492,6 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true, capture: true });
 
     document.addEventListener('touchstart', (e) => {
+      if (!e.target || typeof e.target.closest !== 'function') return;
       const a = e.target.closest('a');
       if (a && a.href && a.origin === window.location.origin && !a.href.includes('#')) {
         prefetchUrl(a.href);
@@ -500,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Intercept internal page navigation links for silky Apple-grade transition
     document.addEventListener('click', (e) => {
+      if (!e.target || typeof e.target.closest !== 'function') return;
       const link = e.target.closest('a');
       if (!link) return;
 
@@ -893,7 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tabContents = {
     spatial: `
-      <video src="FIVER AD FINAL.mp4" poster="assets/graphico-web-engine.jpg" preload="none" loop muted playsinline class="hero-stage-video" id="heroVideoPlayer"></video>
+      <video src="FIVER AD FINAL.mp4" preload="metadata" loop muted playsinline class="hero-stage-video" id="heroVideoPlayer"></video>
       <div class="video-live-badge">
         <span class="live-dot"></span>
         <span>4K VIDEO PRESENTATION</span>
@@ -1118,7 +1107,7 @@ document.addEventListener('DOMContentLoaded', () => {
               }
             }
           });
-        }, { rootMargin: '0px 0px', threshold: 0.15 });
+        }, { rootMargin: '300px 0px', threshold: 0.05 });
 
         videoObserver.observe(heroVideo);
       } else {
@@ -1360,7 +1349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyEmailText = document.getElementById('copyEmailText');
     if (copyEmailBtn && copyEmailText) {
       copyEmailBtn.addEventListener('click', () => {
-        const email = 'benyaminnamtalashvili726@gmail.com';
+        const email = 'bherreranamtalashvili@gmail.com';
         navigator.clipboard.writeText(email).then(() => {
           copyEmailText.textContent = 'Copied! ✓';
           copyEmailBtn.style.borderColor = '#00FF7F';
@@ -1656,170 +1645,190 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = document.querySelectorAll('.faq-item');
     if (!items.length) return;
 
-    // Set initial hidden state via GSAP (replaces CSS opacity:0 / translateY)
     if (!prefersReducedMotion) {
       gsap.set(items, { opacity: 0, y: 22, scale: 0.985 });
     }
 
+    function closeFaqItem(targetItem) {
+      const targetBtn = targetItem.querySelector('.faq-question');
+      const targetAnswer = targetItem.querySelector('.faq-answer');
+      const targetToggle = targetItem.querySelector('.faq-toggle');
+      const targetPlus = targetItem.querySelector('.faq-icon-plus');
+      const targetMinus = targetItem.querySelector('.faq-icon-minus');
+
+      targetItem.classList.remove('is-open');
+      if (targetBtn) targetBtn.setAttribute('aria-expanded', 'false');
+
+      if (!prefersReducedMotion) {
+        if (targetAnswer) {
+          gsap.killTweensOf(targetAnswer);
+          const currentH = targetAnswer.offsetHeight;
+          gsap.fromTo(
+            targetAnswer,
+            { height: currentH },
+            {
+              height: 0,
+              opacity: 0,
+              duration: 0.34,
+              ease: 'power3.inOut',
+              overwrite: 'auto',
+              onComplete: () => {
+                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+              }
+            }
+          );
+        }
+        if (targetToggle) {
+          gsap.to(targetToggle, {
+            rotation: 0,
+            backgroundColor: 'var(--canvas-parchment)',
+            borderColor: 'rgba(0,0,0,0.09)',
+            color: 'var(--ink-secondary)',
+            duration: 0.32,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        }
+        if (targetPlus) gsap.to(targetPlus, { opacity: 1, duration: 0.18, overwrite: 'auto' });
+        if (targetMinus) gsap.to(targetMinus, { opacity: 0, duration: 0.18, overwrite: 'auto' });
+        gsap.to(targetItem, {
+          boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
+          borderColor: 'rgba(0,0,0,0.09)',
+          y: 0,
+          duration: 0.3,
+          ease: 'power3.out',
+          overwrite: 'auto'
+        });
+      } else {
+        if (targetAnswer) gsap.set(targetAnswer, { height: 0, opacity: 0 });
+        if (targetToggle) gsap.set(targetToggle, { rotation: 0, backgroundColor: 'var(--canvas-parchment)', borderColor: 'rgba(0,0,0,0.09)', color: 'var(--ink-secondary)' });
+        if (targetPlus) gsap.set(targetPlus, { opacity: 1 });
+        if (targetMinus) gsap.set(targetMinus, { opacity: 0 });
+      }
+    }
+
+    function openFaqItem(targetItem) {
+      const targetBtn = targetItem.querySelector('.faq-question');
+      const targetAnswer = targetItem.querySelector('.faq-answer');
+      const targetToggle = targetItem.querySelector('.faq-toggle');
+      const targetPlus = targetItem.querySelector('.faq-icon-plus');
+      const targetMinus = targetItem.querySelector('.faq-icon-minus');
+      const targetNum = targetItem.querySelector('.faq-num');
+
+      targetItem.classList.add('is-open');
+      if (targetBtn) targetBtn.setAttribute('aria-expanded', 'true');
+
+      if (!prefersReducedMotion) {
+        if (targetAnswer) {
+          gsap.killTweensOf(targetAnswer);
+          const startH = targetAnswer.offsetHeight;
+          const endH = targetAnswer.scrollHeight;
+          gsap.fromTo(
+            targetAnswer,
+            { height: startH, opacity: startH > 0 ? parseFloat(getComputedStyle(targetAnswer).opacity) || 0.2 : 0 },
+            {
+              height: endH,
+              opacity: 1,
+              duration: 0.42,
+              ease: 'power3.out',
+              overwrite: 'auto',
+              onComplete: () => {
+                if (targetItem.classList.contains('is-open')) {
+                  gsap.set(targetAnswer, { height: 'auto' });
+                }
+                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+              }
+            }
+          );
+        }
+        if (targetToggle) {
+          gsap.to(targetToggle, {
+            rotation: 180,
+            backgroundColor: '#FF6B00',
+            borderColor: '#FF6B00',
+            color: '#fff',
+            duration: 0.36,
+            ease: 'back.out(1.3)',
+            overwrite: 'auto'
+          });
+        }
+        if (targetPlus) gsap.to(targetPlus, { opacity: 0, duration: 0.16, overwrite: 'auto' });
+        if (targetMinus) gsap.to(targetMinus, { opacity: 1, duration: 0.2, overwrite: 'auto' });
+        if (targetNum) {
+          gsap.fromTo(targetNum, { scale: 1 }, { scale: 1.16, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' });
+        }
+        gsap.to(targetItem, {
+          boxShadow: '0 0 0 1.5px rgba(255,107,0,0.4), 0 14px 48px rgba(255,107,0,0.16)',
+          borderColor: 'rgba(255,107,0,0.4)',
+          y: -2,
+          duration: 0.34,
+          ease: 'power3.out',
+          overwrite: 'auto'
+        });
+      } else {
+        if (targetAnswer) gsap.set(targetAnswer, { height: 'auto', opacity: 1 });
+        if (targetToggle) gsap.set(targetToggle, { rotation: 180, backgroundColor: '#FF6B00', borderColor: '#FF6B00', color: '#fff' });
+        if (targetPlus) gsap.set(targetPlus, { opacity: 0 });
+        if (targetMinus) gsap.set(targetMinus, { opacity: 1 });
+      }
+    }
+
     items.forEach(item => {
-      const btn     = item.querySelector('.faq-question');
-      const answer  = item.querySelector('.faq-answer');
-      const toggle  = item.querySelector('.faq-toggle');
-      const num     = item.querySelector('.faq-num');
-      const plusIcon  = item.querySelector('.faq-icon-plus');
-      const minusIcon = item.querySelector('.faq-icon-minus');
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const num = item.querySelector('.faq-num');
       if (!btn || !answer) return;
 
-      // ── Hover: magnetic lift + number spring scale ──
       item.addEventListener('mouseenter', () => {
-        if (item.classList.contains('is-open')) return; // open state owns transform
-        if (prefersReducedMotion) return;
+        if (item.classList.contains('is-open') || prefersReducedMotion) return;
         gsap.to(item, {
-          y: -4,
-          boxShadow: '0 8px 40px rgba(255,107,0,0.14), 0 2px 8px rgba(0,0,0,0.05)',
-          borderColor: 'rgba(255,107,0,0.35)',
-          duration: 0.35,
-          ease: 'power3.out'
+          y: -3,
+          boxShadow: '0 8px 36px rgba(255,107,0,0.12), 0 2px 8px rgba(0,0,0,0.05)',
+          borderColor: 'rgba(255,107,0,0.32)',
+          duration: 0.28,
+          ease: 'power3.out',
+          overwrite: 'auto'
         });
         if (num) {
-          gsap.to(num, { scale: 1.25, color: '#FF4500', duration: 0.25, ease: 'back.out(2)' });
+          gsap.to(num, { scale: 1.2, color: '#FF4500', duration: 0.22, ease: 'back.out(1.8)', overwrite: 'auto' });
         }
       });
 
       item.addEventListener('mouseleave', () => {
-        if (item.classList.contains('is-open')) return;
-        if (prefersReducedMotion) return;
+        if (item.classList.contains('is-open') || prefersReducedMotion) return;
         gsap.to(item, {
           y: 0,
           boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
           borderColor: 'rgba(0,0,0,0.09)',
-          duration: 0.45,
-          ease: 'power3.out'
+          duration: 0.34,
+          ease: 'power3.out',
+          overwrite: 'auto'
         });
         if (num) {
-          gsap.to(num, { scale: 1, color: 'var(--apple-blue)', duration: 0.25, ease: 'power2.out' });
+          gsap.to(num, { scale: 1, color: 'var(--apple-blue)', duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
         }
       });
 
-      // ── Click: open / close accordion ──
       btn.addEventListener('click', () => {
         const isCurrentlyOpen = item.classList.contains('is-open');
-
-        // Close ALL items first
         items.forEach(other => {
-          if (other === item) return;
-          if (!other.classList.contains('is-open')) return;
-
-          const otherAnswer  = other.querySelector('.faq-answer');
-          const otherToggle  = other.querySelector('.faq-toggle');
-          const otherPlusIcon  = other.querySelector('.faq-icon-plus');
-          const otherMinusIcon = other.querySelector('.faq-icon-minus');
-          const otherBtn = other.querySelector('.faq-question');
-
-          other.classList.remove('is-open');
-          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-
-          // Close animation
-          if (!prefersReducedMotion) {
-            if (otherAnswer) {
-              gsap.to(otherAnswer, { height: 0, opacity: 0, paddingBottom: 0, duration: 0.38, ease: 'power3.inOut' });
-            }
-            if (otherToggle) {
-              gsap.to(otherToggle, { rotation: 0, backgroundColor: 'var(--canvas-parchment)', borderColor: 'rgba(0,0,0,0.09)', color: 'var(--ink-secondary)', duration: 0.4, ease: 'power3.inOut' });
-            }
-            if (otherPlusIcon)  gsap.to(otherPlusIcon,  { opacity: 1, duration: 0.2 });
-            if (otherMinusIcon) gsap.to(otherMinusIcon, { opacity: 0, duration: 0.2 });
-            gsap.to(other, {
-              boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
-              borderColor: 'rgba(0,0,0,0.09)',
-              y: 0,
-              duration: 0.35,
-              ease: 'power3.out'
-            });
-          } else {
-            // Reduced motion: instant state
-            if (otherAnswer) gsap.set(otherAnswer, { height: 0, opacity: 0, paddingBottom: 0 });
+          if (other !== item && other.classList.contains('is-open')) {
+            closeFaqItem(other);
           }
         });
 
         if (!isCurrentlyOpen) {
-          // ── OPEN ──
-          item.classList.add('is-open');
-          btn.setAttribute('aria-expanded', 'true');
-
-          if (!prefersReducedMotion) {
-            // Precise height animation
-            gsap.set(answer, { height: 'auto', opacity: 1, paddingBottom: '1.5rem' });
-            const targetHeight = answer.offsetHeight;
-            gsap.set(answer, { height: 0, opacity: 0, paddingBottom: 0 });
-            gsap.to(answer, {
-              height: targetHeight,
-              opacity: 1,
-              paddingBottom: '1.5rem',
-              duration: 0.5,
-              ease: 'power3.inOut'
-            });
-
-            // Toggle icon spring rotation + colour swap
-            if (toggle) {
-              gsap.to(toggle, { rotation: 180, backgroundColor: '#FF6B00', borderColor: '#FF6B00', color: '#fff', duration: 0.45, ease: 'back.out(1.4)' });
-            }
-            if (plusIcon)  gsap.to(plusIcon,  { opacity: 0, duration: 0.2 });
-            if (minusIcon) gsap.to(minusIcon, { opacity: 1, duration: 0.2 });
-
-            // Number pulse
-            if (num) {
-              gsap.fromTo(num,
-                { scale: 1 },
-                { scale: 1.18, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }
-              );
-            }
-
-            // Card orange glow lift
-            gsap.to(item, {
-              boxShadow: '0 0 0 1.5px rgba(255,107,0,0.4), 0 14px 48px rgba(255,107,0,0.16)',
-              y: -3,
-              duration: 0.4,
-              ease: 'power3.out'
-            });
-          } else {
-            gsap.set(answer, { height: 'auto', opacity: 1, paddingBottom: '1.5rem' });
-            if (toggle) gsap.set(toggle, { rotation: 180, backgroundColor: '#FF6B00', borderColor: '#FF6B00', color: '#fff' });
-            if (plusIcon)  gsap.set(plusIcon,  { opacity: 0 });
-            if (minusIcon) gsap.set(minusIcon, { opacity: 1 });
-          }
-
+          openFaqItem(item);
         } else {
-          // ── CLOSE ──
-          item.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-
-          if (!prefersReducedMotion) {
-            gsap.to(answer, { height: 0, opacity: 0, paddingBottom: 0, duration: 0.38, ease: 'power3.inOut' });
-            if (toggle) {
-              gsap.to(toggle, { rotation: 0, backgroundColor: 'var(--canvas-parchment)', borderColor: 'rgba(0,0,0,0.09)', color: 'var(--ink-secondary)', duration: 0.4, ease: 'power3.inOut' });
-            }
-            if (plusIcon)  gsap.to(plusIcon,  { opacity: 1, duration: 0.2 });
-            if (minusIcon) gsap.to(minusIcon, { opacity: 0, duration: 0.2 });
-            gsap.to(item, {
-              boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
-              borderColor: 'rgba(0,0,0,0.09)',
-              y: 0,
-              duration: 0.35,
-              ease: 'power3.out'
-            });
-          } else {
-            gsap.set(answer, { height: 0, opacity: 0, paddingBottom: 0 });
-            if (toggle) gsap.set(toggle, { rotation: 0, backgroundColor: 'var(--canvas-parchment)', borderColor: 'rgba(0,0,0,0.09)', color: 'var(--ink-secondary)' });
-            if (plusIcon)  gsap.set(plusIcon,  { opacity: 1 });
-            if (minusIcon) gsap.set(minusIcon, { opacity: 0 });
-          }
+          closeFaqItem(item);
         }
       });
 
-      // Keyboard passthrough (native <button> handles Enter/Space, explicit for clarity)
       btn.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
       });
     });
   }

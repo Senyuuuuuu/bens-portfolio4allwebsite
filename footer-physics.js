@@ -12,7 +12,7 @@
        ======================================================================== */
     const emailBox = document.getElementById('emailBoundingBox');
     const copyBadge = document.getElementById('emailCopyBadge');
-    const emailString = 'benyaminnamtalashvili726@gmail.com';
+    const emailString = 'bherreranamtalashvili@gmail.com';
 
     if (emailBox && copyBadge) {
       emailBox.addEventListener('click', async (e) => {
