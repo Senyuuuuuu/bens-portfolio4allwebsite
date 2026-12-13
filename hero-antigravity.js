@@ -63,7 +63,7 @@
 
     // 1. High-Fidelity Physics Engine (Optimized iterations for 60fps/120fps smoothness)
     const engine = Engine.create({
-      enableSleeping: false,
+      enableSleeping: true,
       constraintIterations: 2,
       positionIterations: 6,
       velocityIterations: 4
@@ -411,8 +411,9 @@
       });
     });
 
-    // 7. Start Runner
+    // 7. Start Runner (Single Instance & Viewport Aware)
     const runner = Runner.create();
+    runner.enabled = true;
     Runner.run(runner, engine);
     stageContainer._matterRunner = runner;
 
@@ -420,23 +421,35 @@
       new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           isHeroVisible = entry.isIntersecting;
-          isHeroVisible ? Runner.run(runner, engine) : Runner.stop(runner);
+          if (isHeroVisible) {
+            if (!runner.enabled) {
+              runner.enabled = true;
+              Runner.run(runner, engine);
+            }
+          } else {
+            if (runner.enabled) {
+              runner.enabled = false;
+              Runner.stop(runner);
+            }
+          }
         });
       }, { threshold: 0.05 }).observe(heroSection);
     }
 
-    // Pause physics updates during mobile touch scroll to release 100% CPU for native momentum
+    // Pause physics updates during active scrolling to release 100% CPU/GPU for buttery scroll performance
     let scrollPauseTimer = null;
     let isScrollingPaused = false;
     window.addEventListener('scroll', () => {
-      if (window.innerWidth <= 768 && isHeroVisible) {
-        if (!isScrollingPaused) {
+      if (isHeroVisible) {
+        if (!isScrollingPaused && runner.enabled) {
           isScrollingPaused = true;
+          runner.enabled = false;
           Runner.stop(runner);
         }
         clearTimeout(scrollPauseTimer);
         scrollPauseTimer = setTimeout(() => {
-          if (isHeroVisible) {
+          if (isHeroVisible && !runner.enabled) {
+            runner.enabled = true;
             Runner.run(runner, engine);
             isScrollingPaused = false;
           }

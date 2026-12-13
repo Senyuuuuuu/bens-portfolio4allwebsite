@@ -88,19 +88,19 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: #FFFFFF !important;
+  background-color: transparent !important;
   color: var(--ink-primary);
   position: relative;
 }
 
-/* Hardware-accelerated background grid (Zero-repaint scrolling) */
+/* Hardware-accelerated background grid (Zero-repaint scrolling, crisp technical lines) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center center;
   pointer-events: none;
@@ -186,9 +186,12 @@ h1, h2, h3, h4, h5, h6, p, span, a, li {
   opacity: 1;
 }
 
-/* Interactive Ambient Glow Follower — Disabled per user directive */
+/* Interactive Ambient Glow Follower — Completely disabled per user directive */
 #ambientGlow {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Custom Cursor Follower Pill */
@@ -1505,9 +1508,12 @@ section,
   display: none !important;
 }
 
-/* Hero Section Glow — Disabled per user directive */
+/* Hero Section Glow Bloom — Completely disabled per user request */
 .hero-section::after {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .hero-content-container {
@@ -2382,7 +2388,7 @@ section,
   box-shadow: 0 35px 90px -15px rgba(0, 0, 0, 0.42), 0 4px 18px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.25);
   color: var(--canvas-pure);
   transform-style: preserve-3d;
-  will-change: transform, opacity, filter;
+  will-change: transform;
   transition: box-shadow 0.4s ease;
 }
 
@@ -3072,7 +3078,7 @@ section,
    ========================================================================== */
 .portfolio-section {
   padding: 7.5rem 0;
-  background: var(--canvas-pure);
+  background: transparent !important;
 }
 
 .sec-tag {
@@ -4024,7 +4030,7 @@ section,
   cursor: url('assets/custom-cursor.svg') 4 3, auto !important;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
   position: relative;
   transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   will-change: transform;
@@ -5323,14 +5329,11 @@ section,
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  transform-origin: center center;
-  transition: box-shadow 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
-  will-change: transform;
+  transition: box-shadow 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
 }
 
 .featured-card:hover {
   box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.16), 0 6px 20px rgba(255, 107, 0, 0.18);
-  transform: translateY(-4px) scale(1.012);
 }
 
 /* Authentic Figma Canvas Selection Box in Signature Orange on Hover */
@@ -5572,16 +5575,7 @@ section,
 }
 
 .portfolio-hero-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  background-position: center center;
-  pointer-events: none;
-  z-index: 1;
+  display: none !important;
 }
 
 .portfolio-hero-content {
@@ -5799,15 +5793,7 @@ section,
 }
 
 .case-study-hero-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-  background-size: 36px 36px;
-  background-position: center center;
-  pointer-events: none;
+  display: none !important;
 }
 
 .case-study-breadcrumb-row {
@@ -6506,17 +6492,29 @@ section,
     text-align: left;
   }
 
+  .carousel-drag-capsule {
+    display: none !important;
+  }
+
   .featured-carousel-viewport {
     padding: 1rem 0 1.5rem;
     cursor: grab;
-    touch-action: pan-y;
+    touch-action: pan-y !important;
+  }
+
+  .featured-carousel-track {
+    height: clamp(330px, 46vh, 420px);
+    gap: 1.25rem;
+    touch-action: pan-y !important;
   }
 
   .featured-card {
-    width: 82vw;
-    max-width: 330px;
+    height: 100%;
+    width: auto;
+    max-width: 86vw;
     flex-shrink: 0;
     border-radius: 20px;
+    touch-action: pan-y !important;
   }
 
   .card-footer-info {
@@ -7738,29 +7736,36 @@ section,
   /* Core Capabilities: Smaller Cards & Non-Draggable on Mobile */
   .capabilities-bento-grid {
     grid-template-columns: 1fr !important;
-    gap: 1rem !important;
+    gap: 1.15rem !important;
   }
 
   .capabilities-bento-grid .bento-card {
     grid-column: span 1 !important;
     grid-row: auto !important;
-    padding: 1.25rem 1.15rem !important;
-    min-height: auto !important;
-    border-radius: 18px !important;
+    padding: 1.35rem 1.25rem !important;
+    min-height: auto;
+    border-radius: 20px !important;
+    touch-action: pan-y !important;
+    cursor: default !important;
+  }
+
+  .capabilities-bento-grid .bento-preview-card {
+    min-height: 220px !important;
   }
 
   .bento-pill-item, .stack-mini-pill {
-    font-size: 0.72rem !important;
-    padding: 0.35rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    padding: 0.42rem 0.85rem !important;
+    touch-action: pan-y !important;
   }
 
   .bento-statement-title {
-    font-size: 1.35rem !important;
-    line-height: 1.25 !important;
+    font-size: 1.4rem !important;
+    line-height: 1.22 !important;
   }
 
   .bento-statement-desc {
-    font-size: 0.88rem !important;
+    font-size: 0.9rem !important;
     line-height: 1.55 !important;
   }
 
@@ -10070,12 +10075,52 @@ a:active,
 }
 
 /* ==========================================================================
-   MOBILE & SMALL DEVICE ULTRA-HIGH-PERFORMANCE & LOW-RAM ENGINE
-   Disables multi-pass GPU blur shaders on cards, drops RAM consumption,
-   eliminates compositor bottlenecks and guarantees smooth 60fps/120fps scrolling
+   UNIVERSAL HIGH-PERFORMANCE & ZERO-LAG COMPOSITING ENGINE (Desktop & Mobile)
+   - Virtualizes off-screen sections with content-visibility: auto
+   - Eliminates redundant GPU multi-pass blur shaders on opaque cards
+   - Prunes GPU backing store allocations from over-specified will-change
+   - Guarantees butter-smooth 60fps / 120fps scrolling on all devices
    ========================================================================== */
+
+/* 1. Viewport Virtualization: Off-screen sections skip layout & rendering calculations */
+.featured-projects-section,
+.capabilities-bento-section,
+.testimonials-section,
+.faq-section,
+.cta-banner-section,
+.designer-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 750px;
+}
+
+/* 2. Prune invisible backdrop-filter on cards with opaque or near-opaque white surfaces */
+.portfolio-card-item,
+.featured-card,
+.bento-card,
+.bento-pill-item,
+.stack-mini-pill,
+.story-card,
+.testi-card,
+.faq-item {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto;
+}
+
+/* 3. Keep essential glassmorphic aesthetics on floating navigation & interactive pills */
+.nav-island {
+  backdrop-filter: blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+}
+
+.mobile-nav-sheet {
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+}
+
+/* 4. Mobile & Touch Screen Specific Throttles */
 @media (max-width: 768px) {
-  /* 1. Global RAM release: remove forced GPU backing store allocations */
+  /* Global RAM release: remove forced GPU backing store allocations */
   *,
   *::before,
   *::after {
@@ -10102,7 +10147,32 @@ a:active,
     visibility: visible !important;
   }
 
-  /* 2. Hardware-accelerated touch momentum */
+  .portfolio-card-item,
+  .featured-card,
+  .bento-card {
+    background: #FFFFFF !important;
+  }
+
+  .story-card,
+  .testi-card {
+    background: rgba(255, 255, 255, 0.96) !important;
+  }
+
+  .faq-item {
+    background: #FFFFFF !important;
+  }
+
+  /* Tame heavy multi-layer box shadows to speed up rasterization */
+  .portfolio-card-item,
+  .featured-card,
+  .bento-card,
+  .story-card,
+  .testi-card,
+  .faq-item {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* Hardware-accelerated touch momentum */
   html, body {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: none;

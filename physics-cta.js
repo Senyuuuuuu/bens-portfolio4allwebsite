@@ -249,17 +249,16 @@
           const ph = body.pillH;
           const pr = body.pillRadius;
 
-          const isMobDevice = width < 768;
-          // Tactile elevation on drag (shadow blur disabled on mobile to eliminate GPU rasterization bottlenecks)
+          // High-performance rendering: zero shadowBlur on idle bodies eliminates GPU multi-pass canvas rasterization
           if (body.isBeingDragged) {
-            ctx.shadowColor = isMobDevice ? 'transparent' : 'rgba(0, 0, 0, 0.7)';
-            ctx.shadowBlur = isMobDevice ? 0 : 26;
-            ctx.shadowOffsetY = isMobDevice ? 0 : 12;
-            ctx.scale(1.1, 1.1);
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 5;
+            ctx.scale(1.08, 1.08);
           } else {
-            ctx.shadowColor = isMobDevice ? 'transparent' : 'rgba(0, 0, 0, 0.42)';
-            ctx.shadowBlur = isMobDevice ? 0 : 14;
-            ctx.shadowOffsetY = isMobDevice ? 0 : 6;
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
           }
 
           // Draw capsule or squircle
@@ -327,10 +326,16 @@
         entries.forEach(entry => {
           isCtaVisible = entry.isIntersecting;
           if (isCtaVisible) {
-            if (runner) Runner.run(runner, engine);
+            if (runner && !runner.enabled) {
+              runner.enabled = true;
+              Runner.run(runner, engine);
+            }
             if (!rafId) rafId = requestAnimationFrame(renderLoop);
           } else {
-            if (runner) Runner.stop(runner);
+            if (runner && runner.enabled) {
+              runner.enabled = false;
+              Runner.stop(runner);
+            }
             if (rafId) {
               cancelAnimationFrame(rafId);
               rafId = null;

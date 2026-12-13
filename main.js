@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
       });
-      gsap.ticker.lagSmoothing(500, 33);
+      gsap.ticker.lagSmoothing(0);
     } else {
       function raf(time) {
         lenis.raf(time);
@@ -438,6 +438,10 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(raf);
     }
   }
+
+  // =========================================================================
+  // 2.2. INTERACTIVE AMBIENT GLOW MOUSE TRACKER — DISABLED PER USER DIRECTIVE
+  // =========================================================================
 
   // =========================================================================
   // SMOOTH APPLE-GRADE PAGE TRANSITIONS & INSTANT PRE-FETCH ENGINE
@@ -600,15 +604,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         );
       } else {
-        // Desktop: Full 4K 3D unfold perspective
+        // Desktop: Full 4K 3D unfold perspective (Hardware-Accelerated zero-repaint)
         gsap.set(deviceStage, {
           transformPerspective: 1200,
           transformOrigin: "center top",
-          rotateX: 18,
-          scale: 0.88,
-          y: 60,
-          opacity: 0.25,
-          filter: 'blur(8px)'
+          rotateX: 14,
+          scale: 0.90,
+          y: 45,
+          opacity: 0.35
         });
 
         gsap.to(deviceStage, {
@@ -616,14 +619,13 @@ document.addEventListener('DOMContentLoaded', () => {
             trigger: stageWrap,
             start: 'top 92%',
             end: 'top 45%',
-            scrub: 1.2,
+            scrub: 1.0,
             toggleActions: 'play none none reverse'
           },
           rotateX: 0,
           scale: 1.0,
           y: 0,
           opacity: 1,
-          filter: 'blur(0px)',
           ease: 'power2.out'
         });
       }
@@ -1610,12 +1612,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const depth = i - j;
         const targetScale = Math.max(0.85, 1 - depth * 0.045);
         const targetY = -depth * 14;
-        const targetBrightness = Math.max(0.68, 1 - depth * 0.08);
+        const targetOpacity = Math.max(0.65, 1 - depth * 0.12);
 
         pinTl.to(prevLayer, {
           scale: targetScale,
           y: targetY,
-          filter: `brightness(${targetBrightness})`,
+          opacity: targetOpacity,
           duration: 1.2,
           ease: 'power2.out'
         }, stepTime);
