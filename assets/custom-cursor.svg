@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 34 34" fill="none">
   <defs>
     <filter id="cursorShadow" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="rgba(0,0,0,0.35)"/>

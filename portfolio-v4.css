@@ -1,0 +1,688 @@
+/* ==========================================================================
+   BENYAMIN PORTFOLIO — V4 REDESIGN LAYER
+   1. Compact liquid cursor with black inversion (mix-blend-mode: difference)
+   2. Selected Work / portfolio.html 2-column white-framed cards + unclipped hover
+   3. Clean editorial full-page case study layout (OhhMyDesign rhythm)
+   4. Redesigned About & Resume hero
+   5. Pre-footer CTA section
+   6. Full-width edge-to-edge footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. COMPACT LIQUID INVERSION CURSOR
+   -------------------------------------------------------------------------- */
+@media (pointer: fine) {
+  html.has-liquid-cursor,
+  html.has-liquid-cursor body,
+  html.has-liquid-cursor a,
+  html.has-liquid-cursor button,
+  html.has-liquid-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  .liquid-cursor-lens,
+  .liquid-cursor-core {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    opacity: 0;
+    background: #FFFFFF;
+    mix-blend-mode: difference;
+    will-change: transform, opacity;
+    transition: opacity 0.2s ease;
+  }
+
+  .liquid-cursor-lens {
+    width: 26px;
+    height: 26px;
+  }
+
+  .liquid-cursor-core {
+    width: 8px;
+    height: 8px;
+  }
+
+  .liquid-cursor-lens.is-visible,
+  .liquid-cursor-core.is-visible {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. SELECTED WORK HEADER & CAROUSEL FIXES
+   -------------------------------------------------------------------------- */
+.v4-selected-eyebrow {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  color: #FF5E00;
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+.featured-projects-section {
+  background: linear-gradient(180deg, #F0F5FC 0%, #F6F8FC 100%) !important;
+}
+
+/* Fix clipping of DRAG TO EXPLORE > capsule & Figma selection tags */
+.featured-carousel-viewport {
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-top: 2.25rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.featured-card {
+  background: #FFFFFF !important;
+  border-radius: 22px !important;
+  padding: 10px 10px 0 !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -16px rgba(15, 23, 42, 0.12) !important;
+  overflow: visible !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+}
+
+.featured-card .card-inner {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: #0F1115;
+}
+
+.featured-card .card-footer-info {
+  padding: 0.85rem 0.65rem 0.95rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. PORTFOLIO.HTML — CLEAN 2-COLUMN WHITE-FRAMED CARDS
+   -------------------------------------------------------------------------- */
+.portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 2rem !important;
+}
+
+@media (max-width: 860px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+.portfolio-card-item {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 22px !important;
+  padding: 10px !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -18px rgba(15, 23, 42, 0.12) !important;
+  overflow: visible !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease !important;
+}
+
+.portfolio-card-item:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.05), 0 26px 52px -18px rgba(15, 23, 42, 0.18) !important;
+  border-color: rgba(255, 94, 0, 0.35) !important;
+}
+
+.portfolio-card-media-wrap {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  aspect-ratio: 16 / 10 !important;
+  background: #0F1115 !important;
+  position: relative !important;
+}
+
+.portfolio-card-media-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.portfolio-card-item:hover .portfolio-card-media-wrap img {
+  transform: scale(1.035) !important;
+}
+
+/* Crisp dark top-left LIVE pill matching OhhMyDesign reference */
+.portfolio-floating-tag {
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  background: rgba(11, 14, 20, 0.84) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  padding: 0.3rem 0.72rem !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: 0.66rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.42rem !important;
+}
+
+.portfolio-floating-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+  flex-shrink: 0;
+}
+
+.portfolio-card-content {
+  padding: 1.05rem 0.65rem 0.65rem !important;
+}
+
+.portfolio-client-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #0F172A !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.portfolio-client-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #FF5E00;
+  flex-shrink: 0;
+}
+
+.portfolio-card-summary {
+  font-size: 0.88rem !important;
+  line-height: 1.55 !important;
+  color: #526071 !important;
+  margin-bottom: 0.85rem !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.portfolio-specs-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.4rem !important;
+}
+
+.portfolio-chip {
+  font-family: 'Space Mono', monospace !important;
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #E2E8F0 !important;
+  padding: 0.25rem 0.6rem !important;
+  border-radius: 999px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. FULL-PAGE EDITORIAL CASE STUDY LOOK (OhhMyDesign rhythm)
+   -------------------------------------------------------------------------- */
+body.editorial-cs {
+  background: #F7F8FA !important;
+  background-image: none !important;
+  color: #111827 !important;
+}
+
+body.editorial-cs::before {
+  display: none !important;
+}
+
+body.editorial-cs .case-study-hero-stage {
+  background: #F7F8FA !important;
+  background-image: none !important;
+  padding: 8rem 0 3.25rem !important;
+  text-align: center !important;
+  border-bottom: none !important;
+}
+
+body.editorial-cs .case-study-breadcrumb {
+  justify-content: center !important;
+  margin-bottom: 1.25rem !important;
+}
+
+body.editorial-cs .bm-hero-stickers {
+  justify-content: center !important;
+  margin-bottom: 1.25rem !important;
+}
+
+body.editorial-cs .hero-rating-pill,
+body.editorial-cs .bm-sticker {
+  transform: none !important;
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: 0.7rem !important;
+}
+
+body.editorial-cs .bm-sticker--yellow,
+body.editorial-cs .bm-sticker--cobalt,
+body.editorial-cs .bm-sticker--pink {
+  background: #111827 !important;
+  color: #FFFFFF !important;
+}
+
+body.editorial-cs .case-study-hero-stage .hero-title {
+  margin: 0 auto 1.1rem !important;
+  max-width: 860px !important;
+  font-size: clamp(2.1rem, 4.4vw, 3.45rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  color: #0F172A !important;
+}
+
+body.editorial-cs .case-study-hero-stage .hero-title .serif-italic {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: #FF5E00 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline !important;
+}
+
+body.editorial-cs .case-study-hero-stage .hero-lead {
+  margin: 0 auto 2rem !important;
+  max-width: 680px !important;
+  text-align: center !important;
+  color: #475569 !important;
+}
+
+body.editorial-cs .case-study-spec-bento {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14) !important;
+  text-align: left !important;
+}
+
+body.editorial-cs .bm-zigzag-to-dark,
+body.editorial-cs .bm-ticker {
+  display: none !important;
+}
+
+body.editorial-cs .bm-live-band {
+  background: transparent !important;
+  background-image: none !important;
+  padding: 0.5rem 0 3rem !important;
+  color: #0F172A !important;
+}
+
+body.editorial-cs .bm-live-heading {
+  color: #0F172A !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem) !important;
+}
+
+body.editorial-cs .bm-live-cta {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.4) !important;
+}
+
+body.editorial-cs .bm-live-cta:hover {
+  background: #FF5E00 !important;
+  border-color: #FF5E00 !important;
+  box-shadow: 0 10px 24px -10px rgba(255, 94, 0, 0.5) !important;
+}
+
+body.editorial-cs .bm-browser-frame {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 28px 70px -24px rgba(15, 23, 42, 0.22) !important;
+}
+
+body.editorial-cs .bm-browser-bar {
+  background: #F8FAFC !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+body.editorial-cs .bm-dot {
+  border: none !important;
+}
+body.editorial-cs .bm-dot--red { background: #FF5F57 !important; }
+body.editorial-cs .bm-dot--yellow { background: #FEBC2E !important; }
+body.editorial-cs .bm-dot--green { background: #28C840 !important; }
+
+body.editorial-cs .bm-browser-url {
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  font-weight: 500 !important;
+}
+
+body.editorial-cs .bm-browser-scroll-hint {
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+body.editorial-cs main {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  padding-top: 4rem !important;
+}
+
+body.editorial-cs .case-study-metric-card,
+body.editorial-cs .case-study-metric-card:nth-child(n) {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  color: #0F172A !important;
+}
+
+body.editorial-cs .case-study-metric-card:nth-child(n) .case-study-metric-number { color: #FF5E00 !important; }
+body.editorial-cs .case-study-metric-card:nth-child(n) .case-study-metric-label { color: #0F172A !important; }
+body.editorial-cs .case-study-metric-card:nth-child(n) .case-study-metric-desc { color: #64748B !important; }
+
+body.editorial-cs .case-study-section-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 36px -22px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.editorial-cs .case-study-section-badge {
+  background: #FFF1E6 !important;
+  color: #C2410C !important;
+  border: 1px solid rgba(255, 94, 0, 0.2) !important;
+  box-shadow: none !important;
+}
+
+body.editorial-cs .system-flow-card,
+body.editorial-cs .case-study-page-card {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+}
+
+body.editorial-cs .case-study-page-card:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(255, 94, 0, 0.4) !important;
+  box-shadow: 0 14px 30px -16px rgba(15, 23, 42, 0.15) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. REDESIGNED ABOUT & RESUME HERO
+   -------------------------------------------------------------------------- */
+.v4-about-hero {
+  padding: 8.5rem 0 4rem;
+  background: linear-gradient(180deg, #F0F5FC 0%, #FFFFFF 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.v4-about-hero-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.v4-about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.v4-about-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.v4-about-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  margin: 0 0 1rem;
+}
+
+.v4-about-title .serif-italic {
+  color: #FF5E00;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.v4-about-lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #475569;
+  max-width: 600px;
+  margin: 0 0 1.75rem;
+}
+
+.v4-about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.v4-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FF5E00;
+  color: #FFFFFF !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -10px rgba(255, 94, 0, 0.65);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.v4-btn-primary:hover {
+  background: #E04E00;
+  transform: translateY(-2px);
+}
+
+.v4-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  color: #0F172A !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  padding: 0.82rem 1.4rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.v4-btn-secondary:hover {
+  border-color: #0F172A;
+  transform: translateY(-2px);
+}
+
+.v4-about-hero-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 26px;
+  padding: 1.75rem;
+  box-shadow: 0 22px 54px -22px rgba(15, 23, 42, 0.16);
+}
+
+.v4-about-hero-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.v4-mini-stat {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+}
+
+.v4-mini-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+}
+
+.v4-mini-stat span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+
+@media (max-width: 860px) {
+  .v4-about-hero { padding: 6.75rem 0 2.75rem; }
+  .v4-about-hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+
+/* --------------------------------------------------------------------------
+   6. PRE-FOOTER CTA BAND
+   -------------------------------------------------------------------------- */
+.v4-prefooter-cta {
+  width: 100%;
+  padding: 5.5rem 1.5rem 4.25rem;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EEF3FA 100%);
+  text-align: center;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.v4-prefooter-cta-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.v4-prefooter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  margin-bottom: 1rem;
+}
+
+.v4-prefooter-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.v4-prefooter-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  margin: 0 0 0.9rem;
+}
+
+.v4-prefooter-title .serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: #FF5E00;
+  font-weight: 600;
+}
+
+.v4-prefooter-sub {
+  font-size: 1.02rem;
+  color: #526071;
+  line-height: 1.6;
+  margin: 0 auto 2rem;
+  max-width: 560px;
+}
+
+.v4-prefooter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. FULL-WIDTH EDGE-TO-EDGE FOOTER
+   -------------------------------------------------------------------------- */
+.floating-footer-wrapper {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #080B10 !important;
+  overflow: hidden !important;
+}
+
+.floating-dark-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  padding: 4.5rem clamp(1.5rem, 5vw, 5rem) 2rem !important;
+  box-shadow: none !important;
+}
+
+.floating-dark-footer .footer-frame-top,
+.floating-dark-footer .footer-main-content,
+.floating-dark-footer .footer-technical-bar {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
