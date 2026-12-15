@@ -63,7 +63,9 @@
 .portfolio-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr !important;
   gap: 2rem !important;
+  align-items: stretch !important;
 }
 
 @media (max-width: 860px) {
@@ -74,6 +76,10 @@
 }
 
 .portfolio-card-item {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
   background: #FFFFFF !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
   border-radius: 22px !important;
@@ -92,7 +98,9 @@
 .portfolio-card-media-wrap {
   border-radius: 14px !important;
   overflow: hidden !important;
+  width: 100% !important;
   aspect-ratio: 16 / 10 !important;
+  flex-shrink: 0 !important;
   background: #0F1115 !important;
   position: relative !important;
 }
@@ -148,7 +156,10 @@
   align-items: center !important;
   justify-content: space-between !important;
   gap: 0.65rem !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
+  flex: 1 0 auto !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
 }
 
 .portfolio-card-content > div:first-child {
@@ -192,6 +203,8 @@
   border-top: none !important;
   padding-top: 0 !important;
   margin-top: 0 !important;
+  max-width: 56% !important;
+  overflow: hidden !important;
 }
 
 .portfolio-chip {
