@@ -9,47 +9,8 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. COMPACT LIQUID INVERSION CURSOR
+   1. (Liquid cursor removed per user directive — clean native/custom SVG cursors)
    -------------------------------------------------------------------------- */
-@media (pointer: fine) {
-  html.has-liquid-cursor,
-  html.has-liquid-cursor body,
-  html.has-liquid-cursor a,
-  html.has-liquid-cursor button,
-  html.has-liquid-cursor [role="button"] {
-    cursor: none !important;
-  }
-
-  .liquid-cursor-lens,
-  .liquid-cursor-core {
-    position: fixed;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 100000;
-    opacity: 0;
-    background: #FFFFFF;
-    mix-blend-mode: difference;
-    will-change: transform, opacity;
-    transition: opacity 0.2s ease;
-  }
-
-  .liquid-cursor-lens {
-    width: 26px;
-    height: 26px;
-  }
-
-  .liquid-cursor-core {
-    width: 8px;
-    height: 8px;
-  }
-
-  .liquid-cursor-lens.is-visible,
-  .liquid-cursor-core.is-visible {
-    opacity: 1;
-  }
-}
 
 /* --------------------------------------------------------------------------
    2. SELECTED WORK HEADER & CAROUSEL FIXES
@@ -685,4 +646,325 @@ body.editorial-cs .case-study-page-card:hover {
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. OHHMYDESIGN FULL-PAGE CASE STUDY SECTIONS
+   -------------------------------------------------------------------------- */
+.omd-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.omd-meta-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 999px;
+  padding: 0.45rem 0.65rem;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.16);
+}
+
+.omd-meta-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #475569;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  white-space: nowrap;
+}
+
+.omd-meta-pill strong {
+  color: #0F172A;
+}
+
+.omd-meta-pill--cta {
+  background: #0F172A;
+  color: #FFFFFF !important;
+  border-color: #0F172A;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+
+.omd-meta-pill--cta:hover {
+  background: #FF5E00;
+  border-color: #FF5E00;
+}
+
+.omd-dark-stage {
+  background: radial-gradient(circle at 30% 25%, #162140 0%, #070A10 55%, #04060A 100%);
+  padding: 3rem 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.omd-overview-band {
+  background: #FFFFFF;
+  padding: 4.5rem 1.5rem 3.5rem;
+  text-align: center;
+}
+
+.omd-overview-text {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #475569;
+  font-weight: 500;
+}
+
+.omd-overview-text strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.omd-section {
+  background: #FFFFFF;
+  padding: 4rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.omd-section--tint {
+  background: #F7F8FA;
+}
+
+.omd-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.omd-section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.omd-section-sub {
+  max-width: 380px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #64748B;
+  margin: 0;
+}
+
+/* Visual System Block: Aa specimen + vertical color swatches */
+.omd-system-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.omd-type-card {
+  background: #F1F5F9;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+}
+
+.omd-type-specimen {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.75rem;
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  margin: 0.5rem 0;
+}
+
+.omd-type-specimen em {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #FF5E00;
+}
+
+.omd-swatch-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  min-height: 220px;
+}
+
+.omd-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 0.85rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.omd-system-preview {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #FFFFFF;
+  box-shadow: 0 20px 50px -28px rgba(15, 23, 42, 0.25);
+}
+
+.omd-system-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Alternating Detail Rows */
+.omd-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.omd-detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.omd-detail-row--reverse .omd-detail-copy { order: 2; }
+.omd-detail-row--reverse .omd-detail-media { order: 1; }
+
+.omd-detail-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FF5E00;
+  margin-bottom: 0.6rem;
+}
+
+.omd-detail-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  margin: 0 0 0.65rem;
+}
+
+.omd-detail-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #526071;
+  margin: 0;
+}
+
+.omd-detail-media {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #F1F5F9;
+  box-shadow: 0 18px 44px -26px rgba(15, 23, 42, 0.2);
+}
+
+.omd-detail-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Key screens horizontal strip */
+.omd-screens-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.omd-screen-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.2);
+}
+
+.omd-screen-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.omd-screen-caption {
+  padding: 0.7rem 0.9rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  color: #475569;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* How it came together 4-column process row */
+.omd-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.omd-process-step {
+  border-top: 2px solid #0F172A;
+  padding-top: 1rem;
+}
+
+.omd-process-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #FF5E00;
+  margin-bottom: 0.4rem;
+}
+
+.omd-process-step h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 0.4rem;
+}
+
+.omd-process-step p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #64748B;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .omd-system-grid,
+  .omd-detail-row,
+  .omd-screens-strip { grid-template-columns: 1fr; }
+  .omd-detail-row--reverse .omd-detail-copy { order: 1; }
+  .omd-detail-row--reverse .omd-detail-media { order: 2; }
+  .omd-process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .omd-process-grid { grid-template-columns: 1fr; }
+  .omd-swatch-row { grid-template-columns: repeat(2, 1fr); }
 }
