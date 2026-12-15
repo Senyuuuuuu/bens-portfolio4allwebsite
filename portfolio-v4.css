@@ -143,7 +143,17 @@
 }
 
 .portfolio-card-content {
-  padding: 1.05rem 0.65rem 0.65rem !important;
+  padding: 0.85rem 0.6rem 0.45rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.65rem !important;
+  flex-wrap: wrap !important;
+}
+
+.portfolio-card-content > div:first-child {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
 }
 
 .portfolio-client-title {
@@ -151,11 +161,14 @@
   align-items: center !important;
   gap: 0.5rem !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 1.12rem !important;
+  font-size: 1.05rem !important;
   font-weight: 800 !important;
   letter-spacing: -0.025em !important;
   color: #0F172A !important;
-  margin-bottom: 0.35rem !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .portfolio-client-title::before {
@@ -168,20 +181,17 @@
 }
 
 .portfolio-card-summary {
-  font-size: 0.88rem !important;
-  line-height: 1.55 !important;
-  color: #526071 !important;
-  margin-bottom: 0.85rem !important;
-  display: -webkit-box !important;
-  -webkit-line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  overflow: hidden !important;
+  display: none !important;
 }
 
 .portfolio-specs-row {
   display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 0.4rem !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+  gap: 0.35rem !important;
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 
 .portfolio-chip {
@@ -626,7 +636,7 @@ body.editorial-cs .case-study-page-card:hover {
   max-width: none !important;
   padding: 0 !important;
   margin: 0 !important;
-  background: #080B10 !important;
+  background: #EEF3FA !important;
   overflow: hidden !important;
 }
 
@@ -634,8 +644,8 @@ body.editorial-cs .case-study-page-card:hover {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
+  border-top-left-radius: 40px !important;
+  border-top-right-radius: 40px !important;
   padding: 4.5rem clamp(1.5rem, 5vw, 5rem) 2rem !important;
   box-shadow: none !important;
 }
