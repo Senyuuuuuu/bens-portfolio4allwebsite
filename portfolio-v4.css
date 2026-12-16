@@ -119,9 +119,9 @@
   height: 100% !important;
   background: #FFFFFF !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
-  border-radius: 22px !important;
+  border-radius: 18px !important;
   padding: 10px !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 40px -18px rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px -16px rgba(15, 23, 42, 0.12) !important;
   overflow: visible !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease !important;
 }
@@ -133,10 +133,10 @@
 }
 
 .portfolio-card-media-wrap {
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   overflow: hidden !important;
   width: 100% !important;
-  aspect-ratio: 4 / 3 !important;
+  aspect-ratio: 16 / 10 !important;
   flex-shrink: 0 !important;
   background: #0F1115 !important;
   position: relative !important;
@@ -233,20 +233,29 @@
 }
 
 .portfolio-specs-row {
-  display: none !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+  align-items: center !important;
+  gap: 0.32rem !important;
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 
 .portfolio-chip {
   font-family: 'Space Mono', monospace !important;
-  font-size: 0.64rem !important;
+  font-size: 0.58rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
   background: #F1F5F9 !important;
   color: #475569 !important;
   border: 1px solid #E2E8F0 !important;
-  padding: 0.25rem 0.6rem !important;
+  padding: 0.22rem 0.56rem !important;
   border-radius: 999px !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1019,4 +1028,241 @@ body.editorial-cs .case-study-page-card:hover {
 @media (max-width: 520px) {
   .omd-process-grid { grid-template-columns: 1fr; }
   .omd-swatch-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   9. "WHAT I MAKE" HORIZONTAL SCROLL-PIN SECTION (INDEX.HTML)
+   -------------------------------------------------------------------------- */
+.wim-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.wim-pin-wrap {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 0 3.5rem;
+  overflow: hidden;
+}
+
+.wim-header {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wim-eyebrow {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FF5E00;
+  margin-bottom: 0.35rem;
+}
+
+.wim-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: #0F172A;
+  margin: 0;
+}
+
+.wim-title span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #FF5E00;
+}
+
+.wim-sub-hint {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+}
+
+.wim-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2.25rem;
+  padding: 1rem clamp(1.5rem, 6vw, 6rem) 1.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.wim-card {
+  position: relative;
+  width: min(82vw, 980px);
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 26px;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.14);
+}
+
+.wim-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.25rem;
+  align-items: center;
+  height: 100%;
+}
+
+.wim-card-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.wim-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.wim-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #0F172A;
+  margin: 0 0 0.65rem;
+}
+
+.wim-accent {
+  display: block;
+  color: #FF5E00;
+}
+
+.wim-card-lead {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #526071;
+  margin: 0 0 1.1rem;
+  max-width: 420px;
+}
+
+.wim-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0F172A !important;
+  text-decoration: none !important;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+  padding: 0.62rem 1.1rem;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.wim-cta-pill:hover {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF !important;
+}
+
+.wim-bottom-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.wim-col-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 0.5rem;
+}
+
+.wim-work-copy {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.wim-deliv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wim-deliv-pill {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #334155;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  white-space: nowrap;
+}
+
+.wim-media {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0B0E14;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  aspect-ratio: 4 / 3;
+}
+
+.wim-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 899px) {
+  .wim-pin-wrap { min-height: auto; padding: 3.5rem 0; }
+  .wim-track {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 1.25rem;
+    gap: 1.5rem;
+  }
+  .wim-card { width: 100%; }
+  .wim-card-grid,
+  .wim-bottom-split { grid-template-columns: 1fr; }
 }
