@@ -32,7 +32,7 @@
           trigger: section,
           pin: pinWrap,
           start: 'top top',
-          end: () => `+=${Math.max(getScrollDist(), 600)}`,
+          end: () => `+=${Math.max(getScrollDist() * 1.15, 1600)}`,
           scrub: 0.75,
           invalidateOnRefresh: true,
           anticipatePin: 1

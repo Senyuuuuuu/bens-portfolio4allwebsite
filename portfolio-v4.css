@@ -1107,15 +1107,15 @@ body.editorial-cs .case-study-page-card:hover {
 .wim-track {
   display: flex;
   align-items: stretch;
-  gap: 2.25rem;
-  padding: 1rem clamp(1.5rem, 6vw, 6rem) 1.5rem;
+  gap: clamp(180px, 24vw, 360px);
+  padding: 1rem max(1.5rem, calc(50vw - min(36vw, 470px))) 1.5rem;
   width: max-content;
   will-change: transform;
 }
 
 .wim-card {
   position: relative;
-  width: min(82vw, 980px);
+  width: min(72vw, 940px);
   flex-shrink: 0;
   background: #FFFFFF;
   border: 1.5px solid rgba(15, 23, 42, 0.1);
