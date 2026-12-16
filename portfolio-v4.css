@@ -887,6 +887,9 @@ body.editorial-cs .case-study-page-card:hover {
 }
 
 .omd-system-preview {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(15, 23, 42, 0.09);
@@ -895,7 +898,8 @@ body.editorial-cs .case-study-page-card:hover {
 }
 
 .omd-system-preview img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   display: block;
 }
@@ -945,6 +949,9 @@ body.editorial-cs .case-study-page-card:hover {
 }
 
 .omd-detail-media {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(15, 23, 42, 0.09);
@@ -953,39 +960,51 @@ body.editorial-cs .case-study-page-card:hover {
 }
 
 .omd-detail-media img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* Key screens horizontal strip */
+/* Key screens original-size image gallery */
 .omd-screens-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: 1.25rem;
 }
 
-.omd-screen-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  border-radius: 16px;
+.omd-screen-card,
+.omd-screen-card.case-study-photo-card {
+  flex: 0 1 auto;
+  max-width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.22);
 }
 
-.omd-screen-card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.omd-screen-card img,
+.omd-screen-card.case-study-photo-card img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 
+body.editorial-cs .case-study-device-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: initial;
+  margin: 0 auto;
+}
+
 .omd-screen-caption {
-  padding: 0.7rem 0.9rem;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.68rem;
-  color: #475569;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: none;
 }
 
 /* How it came together 4-column process row */
@@ -1025,8 +1044,7 @@ body.editorial-cs .case-study-page-card:hover {
 
 @media (max-width: 860px) {
   .omd-system-grid,
-  .omd-detail-row,
-  .omd-screens-strip { grid-template-columns: 1fr; }
+  .omd-detail-row { grid-template-columns: 1fr; }
   .omd-detail-row--reverse .omd-detail-copy { order: 1; }
   .omd-detail-row--reverse .omd-detail-media { order: 2; }
   .omd-process-grid { grid-template-columns: repeat(2, 1fr); }
