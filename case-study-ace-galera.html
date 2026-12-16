@@ -3,367 +3,163 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  
-  <!-- High-DPI Favicon & Web App Touch Icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="BENYAMIN">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0B0B0E">
-
-<title>Case Study: Digital Identity &amp; Booking Platform for DJ Ace Galera — Benyamin Namtalashvili</title>
-  <meta name="description" content="Web Developer &amp; UI/UX Designer case study for DJ Ace Galera: custom responsive web platform deployed on Netlify, fast audio/video media integration, electronic press kit, and promoter booking engine."/>
-  
+  <title>DJ Ace Galera — Case Study · Benyamin Namtalashvili</title>
+  <meta name="description" content="Electronic music artist digital identity, audio stream integration, and booking platform for DJ Ace Galera."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link rel="stylesheet" href="styles.css?v=2.2.0"/>
   <link rel="stylesheet" href="portfolio-v4.css?v=1.0.0"/>
 </head>
 <body class="editorial-cs">
 
-  <!-- Ambient Glow -->
-  <div id="ambientGlow"></div>
-
-  <!-- Dynamic Island Navigation -->
   <nav id="nav" role="navigation" aria-label="Main Navigation">
     <div class="nav-island">
-      <a href="index.html" class="nav-brand" aria-label="Benyamin Namtalashvili Portfolio Home">
-        Benyamin Namtalashvili
-      </a>
+      <a href="index.html" class="nav-brand">Benyamin Namtalashvili</a>
       <ul class="nav-links-wrap" role="list">
         <li><a href="index.html">Overview</a></li>
         <li><a href="portfolio.html" class="active">Works &amp; Case Studies</a></li>
         <li><a href="about.html">About &amp; Resume</a></li>
       </ul>
-      <div class="nav-status-pill">
-        <span class="status-dot"></span>
-        <span>Available for Hire</span>
-      </div>
-      <button id="audioToggleBtn" class="nav-audio-toggle" title="Toggle Sound Effects">
-        <i class="fa-solid fa-volume-high"></i>
-      </button>
-      <a href="contact.html" class="nav-cta-btn magnetic-3d">
-        <span>Get in Touch</span>
-      </a>
+      <div class="nav-status-pill"><span class="status-dot"></span><span>Available for Hire</span></div>
+      <a href="contact.html" class="nav-cta-btn magnetic-3d"><span>Get in Touch</span></a>
     </div>
   </nav>
 
-  <!-- CASE STUDY HERO SHOWCASE STAGE -->
   <header class="case-study-hero-stage">
-    <div class="case-study-container">
+    <div class="omd-wrap">
       <div class="case-study-breadcrumb">
-        <a href="portfolio.html" class="breadcrumb-back-link">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Case Studies</span>
-        </a>
-        <span style="color:var(--ink-tertiary);">/</span>
-        <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-secondary); font-weight:600;">Electronic Music &amp; Artist Platform</span>
+        <a href="portfolio.html" class="breadcrumb-back-link"><i class="fa-solid fa-arrow-left"></i><span>Selected Work</span></a>
       </div>
-
-      <div class="hero-rating-pill" style="margin-bottom:1.25rem;">
-        <span class="hero-stars">★★★★★</span>
-        <span>Case Study // 04</span>
-      </div>
-
-      <h1 class="hero-title" style="max-width: 980px;">
-        Digital Identity &amp; Booking Platform for <span class="serif-italic">DJ Ace Galera</span>
+      <h1 class="hero-title">
+        Digital identity &amp; booking platform for <span class="serif-italic">DJ Ace Galera</span>
       </h1>
-      <p class="hero-lead" style="max-width: 860px; margin: 0 0 1.75rem;">
-        Engineering an interactive, high-energy digital artist platform, seamless media streaming engine, and promoter booking funnel for electronic music headliner DJ Ace Galera.
+      <p class="hero-lead">
+        Club-culture visual direction, fast embedded audio streams, interactive tour dates, and direct promoter booking deployed live on Netlify.
       </p>
-
-      <div class="case-study-spec-bento">
-        <div class="case-study-spec-item">
-          <div class="case-study-spec-title">Project</div>
-          <div class="case-study-spec-value">Digital Identity &amp; Platform</div>
-        </div>
-        <div class="case-study-spec-item">
-          <div class="case-study-spec-title">Role</div>
-          <div class="case-study-spec-value">Web Developer &amp; UI/UX Designer</div>
-        </div>
-        <div class="case-study-spec-item">
-          <div class="case-study-spec-title">Live Deployment</div>
-          <div class="case-study-spec-value" style="font-size: 0.95rem;">djacegalera.netlify.app</div>
-        </div>
-        <div class="case-study-spec-item">
-          <div class="case-study-spec-title">Performance</div>
-          <div class="case-study-spec-value" style="color: #0071E3;">Sub-1.2s Audio · 60 FPS UI</div>
-        </div>
-      </div>
-
-      <!-- Live Link CTA Button -->
-      <div style="margin-top: 1.5rem;">
-        <a href="https://djacegalera.netlify.app/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.6rem; background: #0071E3; color: #FFFFFF; font-weight: 700; font-size: 0.88rem; padding: 0.65rem 1.4rem; border-radius: var(--radius-pill); text-decoration: none; box-shadow: 0 4px 18px rgba(0,113,227,0.35); transition: transform 0.2s ease, box-shadow 0.2s ease;">
-          <span>Visit Live Platform (djacegalera.netlify.app)</span>
-          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-        </a>
+      <div class="omd-meta-pills">
+        <span class="omd-meta-pill"><strong>Client:</strong> DJ Ace Galera</span>
+        <span class="omd-meta-pill"><strong>Role:</strong> Web Dev &amp; UI/UX</span>
+        <span class="omd-meta-pill"><strong>Host:</strong> Netlify</span>
+        <a href="https://djacegalera.netlify.app" target="_blank" rel="noopener noreferrer" class="omd-meta-pill omd-meta-pill--cta">Visit Live Site ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- CASE STUDY CONTENT BODY -->
-  <main style="padding: 5rem 0 8rem; background: var(--canvas-pure);">
-    <div class="case-study-container">
-      
-      <!-- High-Fidelity macOS Device Frame -->
-      <div class="case-study-device-frame">
-        <div class="device-frame-topbar">
-          <div class="device-window-dots">
-            <span class="device-dot dot-red"></span>
-            <span class="device-dot dot-yellow"></span>
-            <span class="device-dot dot-green"></span>
-          </div>
-          <div class="device-window-title">
-            <i class="fa-solid fa-music" style="font-size: 0.65rem; color: #0071E3;"></i>
-            <a href="https://djacegalera.netlify.app/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">https://djacegalera.netlify.app/ <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.6rem;"></i></a>
-          </div>
-          <a href="https://djacegalera.netlify.app/" target="_blank" rel="noopener noreferrer" class="device-live-status" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; color: #34C759;">
-            <span class="device-live-pulse"></span>
-            <span>Live Site ↗</span>
-          </a>
-        </div>
-        <img src="assets/ace-galera-web.png" alt="DJ Ace Galera Official Web Application and Booking Platform" class="case-study-device-img"/>
+  <section class="omd-dark-stage" aria-label="DJ Ace Galera Showcase">
+    <div class="omd-wrap">
+      <div class="omd-system-preview" style="border-color:rgba(255,255,255,0.14);">
+        <img src="assets/ace-galera-laptop.jpg" alt="DJ Ace Galera artist web platform on laptop"/>
       </div>
-
-      <!-- Key Performance Metrics Grid -->
-      <div class="case-study-metrics-grid">
-        <div class="case-study-metric-card">
-          <div class="case-study-metric-number" style="color: #0071E3;">+210%</div>
-          <div class="case-study-metric-label">Booking Inquiries</div>
-          <div class="case-study-metric-desc">Direct promoter lead capture via centralized, frictionless inquiry forms.</div>
-        </div>
-        <div class="case-study-metric-card">
-          <div class="case-study-metric-number" style="color: #10B981;">&lt; 1.2s</div>
-          <div class="case-study-metric-label">Stream Load Speed</div>
-          <div class="case-study-metric-desc">Instant audio playback and video performance integration with zero lag.</div>
-        </div>
-        <div class="case-study-metric-card">
-          <div class="case-study-metric-number" style="color: #FF6B00;">100%</div>
-          <div class="case-study-metric-label">EPK Availability</div>
-          <div class="case-study-metric-desc">Centralized press kits, tour dates, and high-res media for event planners.</div>
-        </div>
-        <div class="case-study-metric-card">
-          <div class="case-study-metric-number" style="color: #AF52DE;">60 FPS</div>
-          <div class="case-study-metric-label">Nightlife UI/UX</div>
-          <div class="case-study-metric-desc">Fluid smooth-scrolling animations echoing vibrant electronic music culture.</div>
-        </div>
-      </div>
-
-      <!-- SECTION 1: THE CHALLENGE -->
-      <div class="case-study-section-card">
-        <div class="case-study-section-badge">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>The Challenge</span>
-        </div>
-        <h2 class="case-study-heading">
-          Standing Out in Competitive Nightlife: Overcoming Scattered Social Fragmentation
-        </h2>
-        <p class="case-study-paragraph">
-          As an active DJ, Ace Galera needed a centralized, professional digital presence to stand out in a highly competitive nightlife and music industry. Relying solely on scattered social media profiles wasn't enough to secure high-tier gigs, distribute press kits, or provide a seamless experience for event organizers.
-        </p>
-        <p class="case-study-paragraph">
-          He required a dedicated hub that could house his latest mixes, showcase high-quality event media, and offer a frictionless booking process, all while reflecting the dynamic, high-energy aesthetic of his personal brand.
-        </p>
-
-        <div class="system-flow-grid">
-          <div class="system-flow-card">
-            <span class="flow-step-num">Bottleneck 01</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Fragmented Booking &amp; Lost Gigs</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              Promoters faced unnecessary friction trying to negotiate rates, dates, and technical riders through disjointed Instagram DMs and social comments.
-            </p>
-          </div>
-          <div class="system-flow-card">
-            <span class="flow-step-num">Bottleneck 02</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">No Centralized Electronic Press Kit</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              High-resolution event media, press photography, and curated audio mixes were spread across multiple third-party streaming services without a unified showcase.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 2: THE APPROACH -->
-      <div class="case-study-section-card">
-        <div class="case-study-section-badge">
-          <i class="fa-solid fa-compass-drafting"></i>
-          <span>The Approach</span>
-        </div>
-        <h2 class="case-study-heading">
-          Club Culture Visual Energy Meets Mobile-First Media Architecture
-        </h2>
-        <p class="case-study-paragraph">
-          I designed and developed a custom, responsive web application (deployed via Netlify), focusing heavily on fast performance and seamless media integration. The UI/UX was intentionally crafted to echo the vibrant, sleek vibe of club culture—utilizing bold typography, immersive photo galleries, and a modern aesthetic that keeps the user engaged across all devices.
-        </p>
-        <p class="case-study-paragraph">
-          On the technical side, I engineered an interactive, mobile-first interface that seamlessly embeds audio streams and video performances without sacrificing page load speeds. Beyond the visual identity, the site was optimized for utility. I integrated a clear event overview, media sections, and a direct booking inquiry system, transforming the site from a simple digital business card into an active lead-generation tool for promoters and event coordinators.
-        </p>
-
-        <div class="system-flow-grid">
-          <div class="system-flow-card">
-            <span class="flow-step-num">Pillar 01</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Vibrant Club Culture Aesthetic</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              Employed dark-mode spatial layout, high-contrast neon accents, and bold typography that mirror the electric ambiance of live electronic venues.
-            </p>
-          </div>
-          <div class="system-flow-card">
-            <span class="flow-step-num">Pillar 02</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Embedded Media &amp; Fast Audio Streaming</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              Integrated lightweight audio players and live video sets with sub-second stream initialization, guaranteeing zero lag or playback interruptions.
-            </p>
-          </div>
-          <div class="system-flow-card">
-            <span class="flow-step-num">Pillar 03</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Interactive Tour &amp; Event Overview</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              Built a real-time event calendar highlighting upcoming club dates, festival lineups, and past residency highlights for promoters and fans alike.
-            </p>
-          </div>
-          <div class="system-flow-card">
-            <span class="flow-step-num">Pillar 04</span>
-            <h4 style="font-family:var(--font-display); font-size:1.05rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Active Lead-Gen Booking Engine</h4>
-            <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.55; margin:0;">
-              Engineered a focused booking inquiry system capturing event dates, venue scale, rider specs, and promoter contact info directly.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- VISUAL SHOWCASE GALLERY: MULTI-DEVICE EXPERIENCE -->
-      <div style="margin-bottom: 3.5rem;">
-        <div style="background: #FFFFFF; border: 1.5px solid rgba(0,0,0,0.08); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.04); transition: transform 0.3s ease;">
-          <img src="assets/ace-galera-laptop.jpg" alt="DJ Ace Galera Web Application on Laptop &amp; Mobile" style="width:100%; height:400px; object-fit:cover; display:block;" loading="lazy"/>
-          <div style="padding: 1.5rem 1.8rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-              <div style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:#0071E3; text-transform:uppercase;">Live Production Platform</div>
-              <a href="https://djacegalera.netlify.app/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:#0071E3; text-decoration: underline;">Open djacegalera.netlify.app ↗</a>
-            </div>
-            <h4 style="font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--ink-primary); margin-bottom:0.45rem;">Responsive Multi-Device Artist Hub</h4>
-            <p style="font-size:0.92rem; color:var(--ink-secondary); line-height:1.6; margin:0;">
-              Engineered with mobile-first responsiveness, ensuring festival promoters and club managers can review sets, tour schedules, and booking forms smoothly on smartphones or desktop workstations.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 3: THE IMPACT -->
-      <div class="case-study-section-card">
-        <div class="case-study-section-badge">
-          <i class="fa-solid fa-rocket"></i>
-          <span>The Impact</span>
-        </div>
-        <h2 class="case-study-heading">
-          Centralized Brand Authority &amp; Frictionless Gig Acquisition
-        </h2>
-        <p class="case-study-paragraph">
-          The finalized platform successfully centralized his brand, giving event planners, club promoters, and fans a single, polished destination to stream his sets and connect. By bridging the gap between his live performances and his digital footprint, the new site streamlined his booking workflow, elevated his professional authority, and provided a scalable foundation for his growing music career.
-        </p>
-        <p class="case-study-paragraph" style="margin-bottom:0;">
-          By transforming casual listeners into confirmed event bookings, the platform positions DJ Ace Galera at the forefront of the electronic music scene with a world-class digital flagship.
-        </p>
-      </div>
-
-      <!-- Interactive Next / Previous Navigation -->
-      <div class="case-study-pagination">
-        <a href="case-study-r-riveter.html" class="case-study-page-card">
-          <div class="page-card-direction">
-            <i class="fa-solid fa-arrow-left"></i> Previous Case Study
-          </div>
-          <div class="page-card-title">R. Riveter American Collective Product Retouching &amp; E-Commerce Visuals</div>
-        </a>
-
-        <a href="case-study-crystal-white-claw.html" class="case-study-page-card" style="text-align: right;">
-          <div class="page-card-direction" style="justify-content: flex-end;">
-            Next Case Study <i class="fa-solid fa-arrow-right"></i>
-          </div>
-          <div class="page-card-title">Crystal White Claw Brand Identity &amp; Packaging Campaign</div>
-        </a>
-      </div>
-
     </div>
-  </main>
-  <!-- PRE-FOOTER CTA SECTION -->
-  <section class="v4-prefooter-cta" aria-label="Start a project call to action">
-    <div class="v4-prefooter-cta-inner">
-      <div class="v4-prefooter-eyebrow">Available for new projects</div>
-      <h2 class="v4-prefooter-title">
-        Ready to build something <span class="serif-italic">unforgettable?</span>
-      </h2>
-      <p class="v4-prefooter-sub">
-        Brand systems, live web platforms, and AI automation pipelines — crafted end to end with speed and precision.
+  </section>
+
+  <section class="omd-overview-band">
+    <div class="omd-wrap">
+      <p class="omd-overview-text">
+        Promoters and festival bookers don't dig through messy social links. We built a <strong>high-energy artist hub</strong> putting live mixes, press kit highlights, and direct booking inquiry front and center.
       </p>
-      <div class="v4-prefooter-actions">
-        <a href="contact.html" class="v4-btn-primary">
-          <span>Start a Project</span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </div>
+  </section>
+
+  <section class="omd-section omd-section--tint">
+    <div class="omd-wrap">
+      <div class="omd-section-head">
+        <h2 class="omd-section-title">Bold, kinetic,<br/>and built for nightlife.</h2>
+        <p class="omd-section-sub">Deep obsidian surfaces accented with electric crimson and clean white display typography.</p>
+      </div>
+      <div class="omd-system-grid">
+        <div class="omd-type-card">
+          <span class="omd-detail-eyebrow">Typography</span>
+          <div class="omd-type-specimen"><span>Aa</span><em>Aa</em></div>
+          <span style="font-family:'Space Mono',monospace; font-size:0.72rem; color:#64748B;">Plus Jakarta Sans · Playfair Display Italic</span>
+        </div>
+        <div class="omd-swatch-row">
+          <div class="omd-swatch" style="background:#0B0B0E; color:#FFFFFF;">#0B0B0E</div>
+          <div class="omd-swatch" style="background:#EF4444; color:#FFFFFF;">#EF4444</div>
+          <div class="omd-swatch" style="background:#FF5E00; color:#FFFFFF;">#FF5E00</div>
+          <div class="omd-swatch" style="background:#E5E7EB; color:#0B0B0E;">#E5E7EB</div>
+        </div>
+      </div>
+      <div class="omd-system-preview">
+        <img src="assets/ace-galera-web.png" alt="DJ Ace Galera web interface layout"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="omd-section">
+    <div class="omd-wrap">
+      <div class="omd-section-head">
+        <h2 class="omd-section-title">How it came together</h2>
+      </div>
+      <div class="omd-process-grid">
+        <div class="omd-process-step"><div class="omd-process-num">01</div><h4>Artist Direction</h4><p>Captured stage presence and sonic identity in one visual system.</p></div>
+        <div class="omd-process-step"><div class="omd-process-num">02</div><h4>Audio &amp; Tour UI</h4><p>Structured embedded sets and upcoming show dates cleanly.</p></div>
+        <div class="omd-process-step"><div class="omd-process-num">03</div><h4>Responsive Build</h4><p>Engineered crisp transitions and mobile-friendly booking forms.</p></div>
+        <div class="omd-process-step"><div class="omd-process-num">04</div><h4>Netlify Launch</h4><p>Shipped globally with fast CDN caching and instant promoter access.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="omd-section omd-section--tint">
+    <div class="omd-wrap">
+      <div class="omd-section-head"><h2 class="omd-section-title">More work I'm proud of</h2></div>
+      <div class="portfolio-grid">
+        <a href="case-study-r-riveter.html" class="portfolio-card-item">
+          <div class="portfolio-card-media-wrap">
+            <img src="assets/r-riveter-tote-lifestyle.jpg" alt="R. Riveter" loading="lazy"/>
+            <span class="portfolio-floating-tag">LIVE</span>
+          </div>
+          <div class="portfolio-card-content"><div><h3 class="portfolio-client-title">R. Riveter</h3></div></div>
         </a>
-        <a href="portfolio.html" class="v4-btn-secondary">
-          <i class="fa-solid fa-border-all"></i>
-          <span>Browse All Works</span>
+        <a href="case-study-crystal-white-claw.html" class="portfolio-card-item">
+          <div class="portfolio-card-media-wrap">
+            <img src="assets/crystal-white-claw-acrylic-box.jpg" alt="Crystal White Claw" loading="lazy"/>
+            <span class="portfolio-floating-tag">CAMPAIGN</span>
+          </div>
+          <div class="portfolio-card-content"><div><h3 class="portfolio-client-title">Crystal White Claw</h3></div></div>
         </a>
       </div>
     </div>
   </section>
 
+  <section class="v4-prefooter-cta">
+    <div class="v4-prefooter-cta-inner">
+      <div class="v4-prefooter-eyebrow">Available for new projects</div>
+      <h2 class="v4-prefooter-title">Ready to build something <span class="serif-italic">unforgettable?</span></h2>
+      <p class="v4-prefooter-sub">Brand systems, live web platforms, and AI automation pipelines — crafted end to end.</p>
+      <div class="v4-prefooter-actions">
+        <a href="contact.html" class="v4-btn-primary"><span>Start a Project</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="portfolio.html" class="v4-btn-secondary"><i class="fa-solid fa-border-all"></i><span>Browse All Works</span></a>
+      </div>
+    </div>
+  </section>
 
-  <!-- FIGMA DESIGNER FRAME FOOTER -->
   <div class="floating-footer-wrapper">
     <footer class="floating-dark-footer designer-footer" id="designerFooter">
-      <!-- Fluid Topographical Contour Line Background Pattern -->
       <svg class="footer-topo-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,100 C320,160 420,-40 720,60 C1020,160 1180,20 1440,80 L1440,600 L0,600 Z" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5" />
-        <path d="M0,180 C360,260 480,40 760,150 C1040,260 1200,90 1440,170" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5" />
-        <path d="M0,260 C380,340 540,120 800,240 C1060,360 1220,180 1440,250" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5" />
-        <path d="M0,340 C400,420 580,200 860,320 C1140,440 1260,260 1440,330" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5" />
-        <path d="M0,420 C420,500 640,290 920,400 C1200,510 1300,340 1440,420" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5" />
+        <path d="M0,100 C320,160 420,-40 720,60 C1020,160 1180,20 1440,80 L1440,600 L0,600 Z" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+        <path d="M0,260 C380,340 540,120 800,240 C1060,360 1220,180 1440,250" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
       </svg>
-
-      <!-- Interactive Canvas Dot Matrix Background -->
       <canvas class="footer-grid-canvas"></canvas>
-
-      <!-- Top Meta Bar with Tag and Back to Top -->
       <div class="footer-frame-top">
-        <div class="footer-frame-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-          </svg>
-          <span>BENYAMIN.FRAME</span>
-        </div>
-        
+        <div class="footer-frame-tag"><span>BENYAMIN.FRAME</span></div>
         <button class="footer-top-btn" id="footerBackToTop" aria-label="Scroll back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-
-      <!-- Main Content Layout -->
       <div class="footer-main-content">
         <div class="footer-left-col">
           <div class="footer-eyebrow">HAVE AN IDEA WORTH BUILDING?</div>
-          
-          <a href="mailto:bherreranamtalashvili@gmail.com" class="footer-giant-email">
-            <span>bherreranamtalashvili@gmail.com</span>
-            <span class="footer-email-arrow">↗</span>
-          </a>
-
-          <div class="footer-cta-action-row">
-            <div class="footer-avail-pill">
-              <span class="avail-dot"></span>
-              <span>available for projects</span>
-            </div>
-          </div>
+          <a href="mailto:bherreranamtalashvili@gmail.com" class="footer-giant-email"><span>bherreranamtalashvili@gmail.com</span><span class="footer-email-arrow">↗</span></a>
+          <div class="footer-cta-action-row"><div class="footer-avail-pill"><span class="avail-dot"></span><span>available for projects</span></div></div>
         </div>
-
-        <!-- Navigation Columns -->
         <div class="footer-nav-cols">
           <div class="footer-nav-col">
             <div class="footer-nav-heading">STUDIO</div>
@@ -374,31 +170,19 @@
               <li><a href="contact.html">Get in Touch</a></li>
             </ul>
           </div>
-
           <div class="footer-nav-col">
             <div class="footer-nav-heading">CONNECT</div>
             <ul class="footer-nav-items">
               <li><a href="https://github.com/Senyuuuuuu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-              <li><a href="mailto:bherreranamtalashvili@gmail.com">Email</a></li>
               <li><a href="https://wa.me/639453270376" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             </ul>
           </div>
         </div>
       </div>
-
-      <!-- Massive Bottom Wordmark Display -->
-      <div class="footer-massive-wordmark" aria-hidden="true">
-        <span class="wordmark-orange">B</span><span class="wordmark-white">enyamin</span>
-      </div>
-
-      <!-- Bottom Technical Colophon Bar -->
-      <div class="footer-technical-bar">
-        <div class="tech-bar-right" style="width: 100%; text-align: center;">
-          <span>&copy; 2026 · engineered by Benyamin Namtalashvili, not framer</span>
-        </div>
-      </div>
+      <div class="footer-massive-wordmark" aria-hidden="true"><span class="wordmark-orange">B</span><span class="wordmark-white">enyamin</span></div>
+      <div class="footer-technical-bar"><div class="tech-bar-right" style="width:100%; text-align:center;"><span>&copy; 2026 · engineered by Benyamin Namtalashvili, not framer</span></div></div>
     </footer>
   </div>
 
@@ -407,6 +191,5 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="footer-interactive-canvas.js?v=2.2.0"></script>
   <script src="main.js?v=2.2.0"></script>
-  <script src="case-study-viewer.js?v=2.2.0"></script>
 </body>
 </html>

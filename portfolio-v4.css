@@ -58,14 +58,51 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. PORTFOLIO.HTML — CLEAN 2-COLUMN WHITE-FRAMED CARDS
+   3. PORTFOLIO.HTML — CLEAN 2-COLUMN WHITE-FRAMED CARDS & MINIMAL HERO
    -------------------------------------------------------------------------- */
+.v4-work-hero {
+  padding: 8.5rem 1.5rem 2.75rem;
+  text-align: center;
+}
+
+.v4-work-hero-inner {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.v4-work-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  margin: 0 0 0.85rem;
+}
+
+.v4-work-title .serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #FF5E00;
+}
+
+.v4-work-sub {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #526071;
+  margin: 0 auto;
+  max-width: 540px;
+}
+
 .portfolio-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   grid-auto-rows: 1fr !important;
-  gap: 2rem !important;
+  gap: 1.65rem !important;
   align-items: stretch !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
 }
 
 @media (max-width: 860px) {
@@ -99,7 +136,7 @@
   border-radius: 14px !important;
   overflow: hidden !important;
   width: 100% !important;
-  aspect-ratio: 16 / 10 !important;
+  aspect-ratio: 4 / 3 !important;
   flex-shrink: 0 !important;
   background: #0F1115 !important;
   position: relative !important;
@@ -667,7 +704,7 @@ body.editorial-cs .case-study-page-card:hover {
    8. OHHMYDESIGN FULL-PAGE CASE STUDY SECTIONS
    -------------------------------------------------------------------------- */
 .omd-wrap {
-  max-width: 1120px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
