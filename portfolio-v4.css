@@ -1368,3 +1368,64 @@ body.editorial-cs .case-study-device-img {
   .wim-bottom-split { grid-template-columns: 1fr; gap: 1.5rem; }
   .wim-deliv-pills { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* --------------------------------------------------------------------------
+   10. R. RIVETER ADDITIONAL GROUPED BAG ROWS (ONE LINE PER BAG)
+   -------------------------------------------------------------------------- */
+.omd-wrap--wide {
+  max-width: 1320px;
+}
+
+.rr-bag-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rr-bag-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.rr-bag-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.rr-bag-item {
+  flex: 0 1 calc(265px * var(--r, 1));
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -20px rgba(15, 23, 42, 0.16);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.rr-bag-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.24);
+}
+
+.rr-bag-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .rr-bag-row {
+    gap: 0.75rem;
+  }
+  .rr-bag-item {
+    flex: 0 0 calc(210px * var(--r, 1));
+  }
+}
