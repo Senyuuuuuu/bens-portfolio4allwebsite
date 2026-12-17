@@ -7788,48 +7788,114 @@ section,
     letter-spacing: 0.03em !important;
   }
 
-  /* Core Capabilities: Smaller Cards & Non-Draggable on Mobile */
+  /* Core Capabilities: Mobile Layout, Tag Spacing & Contrast Fixes */
+  .capabilities-bento-section {
+    padding: 4.5rem 0;
+  }
+
   .capabilities-bento-grid {
     grid-template-columns: 1fr !important;
-    gap: 1.15rem !important;
+    gap: 1rem !important;
+    margin-top: 1.75rem !important;
   }
 
   .capabilities-bento-grid .bento-card {
-    grid-column: span 1 !important;
+    grid-column: 1 / -1 !important;
     grid-row: auto !important;
-    padding: 1.35rem 1.25rem !important;
-    min-height: auto;
+    padding: 1.35rem 1.2rem !important;
+    min-height: auto !important;
     border-radius: 20px !important;
     touch-action: pan-y !important;
     cursor: default !important;
   }
 
+  .capabilities-bento-grid .bento-card-tag {
+    position: static !important;
+    display: block !important;
+    margin-bottom: 0.75rem !important;
+    top: auto !important;
+    right: auto !important;
+  }
+
   .capabilities-bento-grid .bento-preview-card {
-    min-height: 220px !important;
+    min-height: 205px !important;
+  }
+
+  .capabilities-bento-grid .bento-stack-card,
+  .capabilities-bento-grid .bento-review-card {
+    min-height: auto !important;
+    gap: 0.75rem;
+  }
+
+  .bento-quote-icon {
+    font-size: 3rem !important;
+    margin-bottom: 0.5rem !important;
   }
 
   .bento-pill-item, .stack-mini-pill {
-    font-size: 0.78rem !important;
-    padding: 0.42rem 0.85rem !important;
+    font-size: 0.76rem !important;
+    padding: 0.42rem 0.78rem !important;
     touch-action: pan-y !important;
+    cursor: default !important;
+  }
+
+  .bento-pills-wrap {
+    margin-top: 0.35rem !important;
+    gap: 0.5rem !important;
   }
 
   .bento-statement-title {
-    font-size: 1.4rem !important;
-    line-height: 1.22 !important;
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.85rem !important;
   }
 
   .bento-statement-desc {
     font-size: 0.9rem !important;
     line-height: 1.55 !important;
+    margin-bottom: 1.35rem !important;
+  }
+
+  .bento-statement-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+    padding-top: 1rem !important;
+    font-size: 0.68rem !important;
+  }
+
+  .bento-metric-rows {
+    gap: 0.9rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  .bento-metric-row {
+    padding-bottom: 0.75rem !important;
+    gap: 0.75rem !important;
   }
 
   .bento-metric-num {
-    font-size: 2rem !important;
+    font-size: 1.85rem !important;
+    flex-shrink: 0;
   }
 
   .bento-metric-label {
-    font-size: 0.68rem !important;
+    font-size: 0.64rem !important;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  .bento-review-stars {
+    margin-top: 0 !important;
+  }
+
+  .bento-author-name {
+    font-size: 0.62rem !important;
+    line-height: 1.35;
+  }
+
+  .capabilities-bento-grid .bento-card .figma-selection-box {
+    display: none !important;
   }
 
   /* Testimonials 1-Col on Mobile */
@@ -10152,7 +10218,6 @@ a:active,
 
 /* 1. Viewport Virtualization: Off-screen sections skip layout & rendering calculations */
 .featured-projects-section,
-.capabilities-bento-section,
 .testimonials-section,
 .faq-section,
 .cta-banner-section,
@@ -10217,8 +10282,16 @@ a:active,
 
   .portfolio-card-item,
   .featured-card,
-  .bento-card {
+  .bento-card:not(.bento-metrics-card):not(.bento-preview-card) {
     background: #FFFFFF !important;
+  }
+
+  .bento-card.bento-metrics-card {
+    background: #0B0F17 !important;
+  }
+
+  .bento-card.bento-preview-card {
+    background: #080B10 !important;
   }
 
   .story-card,

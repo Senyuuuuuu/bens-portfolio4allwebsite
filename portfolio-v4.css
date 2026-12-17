@@ -1072,7 +1072,7 @@ body.editorial-cs .case-study-device-img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 5rem 0 3.5rem;
+  padding: clamp(3.75rem, 6vh, 4.75rem) 0 clamp(1.5rem, 3vh, 2.5rem);
   overflow-x: clip;
   overflow-y: visible;
 }
@@ -1080,7 +1080,8 @@ body.editorial-cs .case-study-device-img {
 .wim-header {
   max-width: 1240px;
   width: 100%;
-  margin: 0 auto 2rem;
+  box-sizing: border-box;
+  margin: 0 auto clamp(1rem, 2vh, 1.5rem);
   padding: 0 clamp(1.5rem, 4vw, 3.5rem);
   display: flex;
   flex-wrap: wrap;
@@ -1124,11 +1125,15 @@ body.editorial-cs .case-study-device-img {
   color: #64748B;
 }
 
+.wim-sub-hint--mobile {
+  display: none;
+}
+
 .wim-track {
   display: flex;
   align-items: stretch;
   gap: clamp(320px, 40vw, 560px);
-  padding: 2rem max(2rem, calc(50vw - min(38vw, 500px))) 2rem;
+  padding: 1.75rem max(2rem, calc(50vw - min(38vw, 500px))) 1.5rem;
   width: max-content;
   will-change: transform;
 }
@@ -1136,6 +1141,7 @@ body.editorial-cs .case-study-device-img {
 .wim-card {
   position: relative;
   width: min(76vw, 1000px);
+  box-sizing: border-box;
   flex-shrink: 0;
   background: #FFFFFF;
   border: 1.5px solid rgba(255, 94, 0, 0.25);
@@ -1292,6 +1298,7 @@ body.editorial-cs .case-study-device-img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -1312,7 +1319,7 @@ body.editorial-cs .case-study-device-img {
 
 .wim-bottom-split {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 2.25rem;
   align-items: start;
 }
@@ -1356,17 +1363,85 @@ body.editorial-cs .case-study-device-img {
 }
 
 @media (max-width: 899px) {
-  .wim-pin-wrap { min-height: auto; padding: 3.5rem 0; }
+  .wim-pin-wrap {
+    min-height: auto;
+    padding: 3.5rem 0 2.75rem;
+  }
+  .wim-header {
+    padding: 0 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+  .wim-sub-hint--desktop {
+    display: none;
+  }
+  .wim-sub-hint--mobile {
+    display: inline;
+  }
   .wim-track {
     flex-direction: column;
     width: 100%;
-    padding: 1.5rem 1.25rem;
-    gap: 2.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem 1.15rem 0.5rem;
+    gap: 2.75rem;
+    transform: none !important;
   }
-  .wim-card { width: 100%; }
+  .wim-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.25rem 1.1rem;
+    box-shadow: 0 14px 36px -22px rgba(15, 23, 42, 0.14);
+  }
+  .wim-figma-label {
+    top: -22px;
+    font-size: 0.64rem;
+  }
+  .wim-num {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+  }
+  .wim-card-title {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+    line-height: 1.1;
+    margin-bottom: 0.55rem;
+  }
+  .wim-card-lead {
+    font-size: 0.88rem;
+    max-width: 100%;
+  }
   .wim-top-row,
-  .wim-bottom-split { grid-template-columns: 1fr; gap: 1.5rem; }
-  .wim-deliv-pills { grid-template-columns: repeat(2, 1fr); }
+  .wim-bottom-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+  .wim-divider {
+    margin: 1.15rem 0 1rem;
+  }
+  .wim-cta-row {
+    margin-bottom: 1.15rem;
+  }
+  .wim-cta-pill {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    font-size: 0.64rem;
+    padding: 0.5rem 0.55rem 0.5rem 0.95rem;
+  }
+  .wim-deliv-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .wim-deliv-pill {
+    white-space: normal;
+    line-height: 1.25;
+    padding: 0.5rem 0.55rem;
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* --------------------------------------------------------------------------

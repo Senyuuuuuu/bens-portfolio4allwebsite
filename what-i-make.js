@@ -48,12 +48,21 @@
     });
   }
 
+  function scheduleRefresh() {
+    if (typeof ScrollTrigger === 'undefined') return;
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initWhatIMakeScroll();
-      window.addEventListener('load', () => ScrollTrigger && ScrollTrigger.refresh(), { once: true });
+      scheduleRefresh();
     });
   } else {
     initWhatIMakeScroll();
+    scheduleRefresh();
   }
 })();
